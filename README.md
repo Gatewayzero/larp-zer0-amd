@@ -18,6 +18,49 @@ after which `start.cmd` launches the game.
 
 ---
 
+## Your save games — where they are and how to carry them over
+
+Save games are **not** stored in the game folder, and the package ships none. The game
+writes them into the package folder:
+
+```
+larp-Zer0-AMD\
+└── data\
+    └── 7952987A\              <- folder name = the title's Xbox title ID
+        ├── saves\             <- your save games; this is the part you copy
+        ├── settings.ini       <- the layer's own settings (the ones F10 edits)
+        ├── menu_style.ini
+        ├── crashes.log        <- diagnostics
+        └── temp\              <- crash dumps, can grow large
+```
+
+`start.cmd` sets `LARP_DATA_DIR` to `<package>\data` on every launch. That is why
+everything stays inside the package folder: nothing is written into the game folder and
+nothing into your user profile.
+
+**Moving saves from another copy of the layer**
+
+1. Close the game — check Task Manager for a leftover `larp.exe`.
+2. In the old folder open `data\` and copy the folder named after the title ID
+   (`7952987A` for this title) into `data\` of the new package. Only `saves\` is
+   strictly required; `settings.ini` additionally keeps your F10 settings.
+3. Launch the game. The saves are picked up on the next start — there is no import
+   dialog and nothing to convert.
+4. Skip `temp\` and `crashes.log` when copying: leftovers from crashed runs, easily
+   several hundred MB.
+
+**First-time install?** Leave `data\` empty. The game creates the folder on the first
+launch and starts with a fresh profile.
+
+The title ID in the path differs per game — `7952987A` is the one for this title. If
+several IDs exist under `data\`, copy the one your current install uses.
+
+> **Different drive?** If `data\` has to live elsewhere, set `LARP_DATA_DIR` before
+> launching (e.g. `set LARP_DATA_DIR=D:\larp-data`). Without it the layer falls back to
+> `%LOCALAPPDATA%\larp\data`.
+
+---
+
 ## What is NOT included
 
 | Deliberately missing | Why |
