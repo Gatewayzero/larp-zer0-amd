@@ -1,8 +1,8 @@
 @echo off
 rem larp-Zer0-AMD - configure.cmd
-rem Traegt den Spieleordner ein (schreibt game-dir.txt im Paketordner).
-rem Doppelklick: fragt nach dem Pfad.
-rem Mit Pfad:    configure.cmd -GameDir "D:\Spiele\GTA6"
+rem Stores the game folder (writes game-dir.txt into the package folder).
+rem Double-click: asks for the path.
+rem With a path: configure.cmd -GameDir "D:\Games\GTA6"
 setlocal
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0bin\configure.ps1" %*
 set "RC=%ERRORLEVEL%"

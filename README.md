@@ -1,5 +1,11 @@
 # larp-Zer0-AMD
 
+> **Download:** the package is the ZIP attached to
+> [**Releases → v1.0.0**](https://github.com/Gatewayzero/larp-zer0-amd/releases/latest)
+> (~140 MB). Do **not** use the green *Code → Download ZIP* button: that gives you this
+> source archive — documentation and scripts only, **no binaries**. `setup.cmd` will
+> refuse to run it and tell you so.
+
 A redistributable starter package for the **larp** translation layer, which launches an
 Xbox Series title natively on Windows. This is the **AMD branch**: FidelityFX Super
 Resolution (FSR) plus XeSS frame generation, built and measured on a Radeon RX 7900 XT.
@@ -43,7 +49,7 @@ The game folder remains untouched.
 
 The shortest route is to **double-click `setup.cmd`**: the assistant checks Windows and
 the package files, asks for the game folder, runs the preflight and, if requested,
-creates a desktop shortcut (`-Shortcut`). The setup assistant and all runtime messages are in German.
+creates a desktop shortcut (`-Shortcut`).
 A beginner-oriented page with an error table: `SETUP.md`. The steps below
 are the same procedure done by hand.
 

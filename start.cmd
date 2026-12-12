@@ -1,9 +1,9 @@
 @echo off
 rem larp-Zer0-AMD - start.cmd
-rem Vorher einmal configure.cmd (Spieleordner eintragen), dann hier doppelklicken.
-rem Erst prüfen ohne Spielstart:  start.cmd -Check
-rem Messlauf mit Frame-Log:       start.cmd -Measure
-rem -Check endet mit 0; ohne Pause wäre das Fenster bei Doppelklick sofort zu.
+rem Run configure.cmd once first (set the game folder), then double-click here.
+rem Check first without starting the game:  start.cmd -Check
+rem Measurement run with frame log:         start.cmd -Measure
+rem -Check exits with 0; without pause the window would close at once on double-click.
 setlocal
 set "SHOW="
 for %%A in (%*) do if /i "%%~A"=="-Check" set "SHOW=1"

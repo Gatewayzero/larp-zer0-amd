@@ -1,12 +1,12 @@
 ﻿# larp-Zer0-AMD - configure.ps1
 #
-# Trägt einmalig den Spieleordner ein und schreibt game-dir.txt in den
-# Paketordner. Danach findet start.ps1 das Spiel ohne weitere Angaben.
+# Stores the game folder once and writes game-dir.txt into the package
+# folder. After that start.ps1 finds the game without further input.
 #
-# Aufruf ohne Argument: fragt interaktiv nach dem Pfad.
-# Aufruf mit Argument:  powershell -NoProfile -File bin\configure.ps1 -GameDir "D:\Spiele\..."
+# Call without an argument: asks for the path interactively.
+# Call with an argument:  powershell -NoProfile -File bin\configure.ps1 -GameDir "D:\Games\..."
 #
-# Exit-Codes: 0 = eingetragen, 1 = Pfad unbrauchbar, 2 = nichts eingegeben.
+# Exit codes: 0 = stored, 1 = path unusable, 2 = nothing entered.
 
 param(
     [string]$GameDir = ''
@@ -16,7 +16,7 @@ $ErrorActionPreference = 'Stop'
 
 function Fail([string]$message, [int]$code = 1) {
     Write-Host ''
-    Write-Host "FEHLER: $message" -ForegroundColor Red
+    Write-Host "ERROR: $message" -ForegroundColor Red
     Write-Host ''
     exit $code
 }
@@ -24,22 +24,22 @@ function Fail([string]$message, [int]$code = 1) {
 $here = $PSScriptRoot
 $pkg  = Split-Path -Parent $here
 
-Write-Host 'larp-Zer0-AMD - Einrichtung'
-Write-Host ("Paketordner: {0}" -f $pkg)
+Write-Host 'larp-Zer0-AMD - Setup'
+Write-Host ("Package folder: {0}" -f $pkg)
 Write-Host ''
 
 if (-not $GameDir) {
-    Write-Host 'Ordner des Spiels angeben, also den Ordner, in dem game_scarlett_master.exe liegt.'
-    Write-Host 'Im Explorer in den Ordner gehen, den Pfad aus der Adresszeile kopieren und hier einfügen.'
-    Write-Host 'Mit Enter ohne Eingabe abbrechen.'
+    Write-Host 'Enter the folder of the game, that is the folder that contains game_scarlett_master.exe.'
+    Write-Host 'In Explorer, open that folder, copy the path from the address bar and paste it here.'
+    Write-Host 'Press Enter without any input to cancel.'
     Write-Host ''
-    $GameDir = Read-Host 'Spieleordner'
-    if (-not $GameDir) { Fail 'kein Pfad eingegeben. Es wurde nichts geändert.' 2 }
+    $GameDir = Read-Host 'Game folder'
+    if (-not $GameDir) { Fail 'no path entered. Nothing was changed.' 2 }
 }
 
-# Anführungszeichen, Leerzeichen und Umgebungsvariablen bereinigen
+# Clean up quotation marks, whitespace and environment variables
 $path = $GameDir.Trim().Trim('"').Trim("'").Trim()
-if (-not $path) { Fail 'leerer Pfad. Es wurde nichts geändert.' 2 }
+if (-not $path) { Fail 'empty path. Nothing was changed.' 2 }
 
 $path = [Environment]::ExpandEnvironmentVariables($path)
 if ($path -eq '~') {
@@ -48,12 +48,12 @@ if ($path -eq '~') {
     $path = Join-Path $env:USERPROFILE $path.Substring(2)
 }
 
-# Wurde die exe selbst angegeben, den Ordner davon nehmen
+# If the exe itself was given, use the folder it lives in
 if ($path -match '(?i)\.exe$') { $path = Split-Path -Parent $path }
 
-if (-not $path) { Fail 'Pfad zeigt auf kein Verzeichnis.' 2 }
+if (-not $path) { Fail 'path does not point to a directory.' 2 }
 if (-not (Test-Path -LiteralPath $path -PathType Container)) {
-    Fail ("Ordner nicht gefunden:`n  {0}`nBitte Laufwerksbuchstaben und Schreibweise prüfen." -f $path)
+    Fail ("Folder not found:`n  {0}`nPlease check the drive letter and the spelling." -f $path)
 }
 
 $resolved = (Resolve-Path -LiteralPath $path).ProviderPath.TrimEnd('\')
@@ -61,9 +61,9 @@ $title = Join-Path $resolved 'game_scarlett_master.exe'
 
 if (-not (Test-Path -LiteralPath $title -PathType Leaf)) {
     Write-Host ''
-    Write-Host ("In diesem Ordner liegt keine game_scarlett_master.exe:`n  {0}" -f $resolved) -ForegroundColor Yellow
+    Write-Host ("There is no game_scarlett_master.exe in this folder:`n  {0}" -f $resolved) -ForegroundColor Yellow
 
-    # Eine Ebene tiefer nachsehen und Hinweise geben, statt nur abzulehnen
+    # Look one level deeper and give hints instead of just rejecting the path
     $near = @()
     try {
         $near = @(Get-ChildItem -LiteralPath $resolved -Directory -ErrorAction SilentlyContinue |
@@ -73,38 +73,38 @@ if (-not (Test-Path -LiteralPath $title -PathType Leaf)) {
 
     if ($near.Count -gt 0) {
         Write-Host ''
-        Write-Host 'Eine Ebene tiefer gefunden - diesen Pfad eintragen:' -ForegroundColor Yellow
+        Write-Host 'Found one level deeper - enter this path instead:' -ForegroundColor Yellow
         $near | ForEach-Object { Write-Host ("  {0}" -f $_.FullName) }
     } else {
         Write-Host ''
-        Write-Host 'Gesucht wird genau diese Datei; sie liegt im Spieleordner direkt auf oberster Ebene.'
-        Write-Host 'Beispiel für den Aufruf mit Pfad:'
-        Write-Host '  configure.cmd -GameDir "D:\Spiele\GTA6"'
+        Write-Host 'Exactly this file is expected, and it sits at the top level of the game folder.'
+        Write-Host 'Example of a call with a path:'
+        Write-Host '  configure.cmd -GameDir "D:\Games\GTA6"'
     }
-    Fail 'game_scarlett_master.exe nicht gefunden. Es wurde nichts geändert.' 1
+    Fail 'game_scarlett_master.exe not found. Nothing was changed.' 1
 }
 
-# game-dir.txt: UTF-8 ohne BOM, eine Zeile, CRLF (start.ps1 trimmt beides)
+# game-dir.txt: UTF-8 without BOM, one line, CRLF (start.ps1 trims both)
 $target = Join-Path $pkg 'game-dir.txt'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 [System.IO.File]::WriteAllText($target, $resolved + [Environment]::NewLine, $utf8)
 
-# Zurücklesen und belegen, dass der Pfad angekommen ist
+# Read back and prove that the path arrived
 $check = ''
 if (Test-Path -LiteralPath $target) {
     $check = (Get-Content -LiteralPath $target -TotalCount 1)
     if ($check) { $check = $check.Trim().TrimStart([char]0xFEFF) }
 }
 if ($check -ne $resolved) {
-    Fail ("game-dir.txt konnte nicht geschrieben werden:`n  {0}`nLiegt der Paketordner auf einem schreibgeschützten Laufwerk?" -f $target)
+    Fail ("game-dir.txt could not be written:`n  {0}`nIs the package folder on a read-only drive?" -f $target)
 }
 
 Write-Host ''
-Write-Host 'Eingetragen.' -ForegroundColor Green
-Write-Host ("  Spieleordner: {0}" -f $resolved)
-Write-Host ("  Titel:        {0}" -f $title)
-Write-Host ("  Datei:        {0}" -f $target)
+Write-Host 'Stored.' -ForegroundColor Green
+Write-Host ("  Game folder:  {0}" -f $resolved)
+Write-Host ("  Title:        {0}" -f $title)
+Write-Host ("  File:         {0}" -f $target)
 Write-Host ''
-Write-Host 'Nächster Schritt: start.cmd doppelklicken.'
-Write-Host 'Im Spiel zeigt F10 die Bild-Einstellungen (Upscaler, Frame Generation, Bildrate).'
+Write-Host 'Next step: double-click start.cmd.'
+Write-Host 'In game, F10 shows the video settings (upscaler, frame generation, frame rate).'
 exit 0

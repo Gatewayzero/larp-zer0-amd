@@ -1,5 +1,8 @@
 # SETUP — larp-Zer0-AMD in four steps
 
+> You need the ZIP from [**Releases**](https://github.com/Gatewayzero/larp-zer0-amd/releases/latest),
+> not the *Code → Download ZIP* archive — that one has no binaries and cannot run.
+
 This page is for beginners: no prior knowledge, no command-line knowledge required.
 If you want more: `README.md` (details), `OPTIMIERUNGEN.md` (measurements),
 `NOTICE.md` (license and provenance).
