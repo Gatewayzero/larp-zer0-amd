@@ -1,176 +1,162 @@
 # larp-Zer0-AMD
 
-Ein verteilbares Startpaket für den **larp**-Translationslayer, der ein Xbox-Series-Spiel
-unter Windows nativ startet. Dies ist der **AMD-Zweig**: FidelityFX Super Resolution (FSR)
-plus XeSS-Frame-Generation, gebaut und gemessen auf einer Radeon RX 7900 XT.
-Auf NVIDIA-Karten läuft das Paket auch (dann im F10-Menü auf DLSS stellen), Zielpfad sind
-aber RDNA2/3/4.
+A redistributable starter package for the **larp** translation layer, which launches an
+Xbox Series title natively on Windows. This is the **AMD branch**: FidelityFX Super
+Resolution (FSR) plus XeSS frame generation, built and measured on a Radeon RX 7900 XT.
+The package also runs on NVIDIA cards (set DLSS in the F10 menu in that case), but the
+target path is RDNA2/3/4.
 
-Das Paket enthält **keine Spieldateien**. Es bringt nur den Layer, seine DLLs, einen
-Satz Ersatzshader und eine Konfiguration mit. Du zeigst einmal auf deinen eigenen
-Spieleordner, danach startet `start.cmd` das Spiel.
+The package contains **no game files**. It only ships the layer, its DLLs, a set of
+replacement shaders and a configuration. You point it at your own game folder once,
+after which `start.cmd` launches the game.
 
 ---
 
-## Was hier NICHT drin ist
+## What is NOT included
 
-| Fehlt absichtlich | Warum |
+| Deliberately missing | Why |
 |---|---|
-| Spieldateien (`game_scarlett_master.exe` und alles daneben) | Du hast das Spiel selbst; weitergegeben wird hier nichts davon. |
-| Spielstände, Profile | Sind persönlich und gehören nicht in ein fremdes Paket. |
-| Mods (Menyoo & Co.) | Fremde Inhalte, Weiterverteilung ungeklärt. Link zum Selbstholen: `mods\README.md`. |
-| Mess-Logs des Ursprungs-Builds | Enthalten Messreihen und lokale Pfade. Neue Logs entstehen in `logs\`. |
+| Game files (`game_scarlett_master.exe` and everything alongside it) | You own the game; none of it is redistributed here. |
+| Save games, profiles | They are personal and do not belong in someone else's package. |
+| Mods (Menyoo & co.) | Third-party content, redistribution unsettled. Link to fetch them yourself: `mods\README.md`. |
+| Measurement logs from the original build | They contain measurement series and local paths. New logs are created in `logs\`. |
 
-Das Paket schreibt ausschließlich in seinen eigenen Ordner (`data\`, `cache\`, `logs\`).
-Der Spieleordner bleibt unverändert.
+The package writes exclusively inside its own folder (`data\`, `cache\`, `logs\`).
+The game folder remains untouched.
 
 ---
 
-## Voraussetzungen
+## Requirements
 
-- Windows 10 oder 11, x64
-- CPU mit **AVX2** (Intel Haswell/AMD Zen 1 oder neuer)
-- GPU: **AMD RDNA2/3/4** (RX 6000/7000/9000) – NVIDIA funktioniert, ist aber nicht der Zielpfad
-- **16 GB VRAM empfohlen**, 12 GB gehen mit kleineren Texturdistanzen, 8 GB nur mit
+- Windows 10 or 11, x64
+- CPU with **AVX2** (Intel Haswell / AMD Zen 1 or newer)
+- GPU: **AMD RDNA2/3/4** (RX 6000/7000/9000) – NVIDIA works, but is not the target path
+- **16 GB VRAM recommended**, 12 GB works with shorter texture distances, 8 GB only with
   `stream_budget` in `config\options.ini`
-- Ein eigener, rechtmäßiger Spieleordner mit `game_scarlett_master.exe`
-- ca. 205 MB für das Paket, plus **10 GB frei** für Shader-/Pipeline-Cache beim ersten Start
-- Treiber aktuell (AMD Adrenalin; FSR-Frame-Generation braucht einen Treiber, der sie anbietet)
+- Your own, legally obtained game folder containing `game_scarlett_master.exe`
+- approx. 205 MB for the package, plus **10 GB free** for the shader/pipeline cache on the first launch
+- Current driver (AMD Adrenalin; FSR frame generation needs a driver that offers it)
 
 ---
 
-## Installation in 4 Schritten
+## Installation in 4 steps
 
-Der kürzeste Weg ist **`setup.cmd` doppelklicken**: der Assistent prüft Windows und
-die Paketdateien, fragt nach dem Spieleordner, macht den Preflight und legt auf
-Wunsch eine Desktop-Verknüpfung an (`-Shortcut`). Eine Seite für Einsteiger mit
-Fehlertabelle: `SETUP.md`. Die Schritte unten sind derselbe Ablauf von Hand.
+The shortest route is to **double-click `setup.cmd`**: the assistant checks Windows and
+the package files, asks for the game folder, runs the preflight and, if requested,
+creates a desktop shortcut (`-Shortcut`). The setup assistant and all runtime messages are in German.
+A beginner-oriented page with an error table: `SETUP.md`. The steps below
+are the same procedure done by hand.
 
-1. **Entpacken.** ZIP in einen Ordner mit Schreibrechten entpacken, z. B.
-   `D:\Spiele\larp-Zer0-AMD`. Nicht unter `C:\Program Files` und nicht in einen
-   OneDrive-synchronisierten Ordner – der Layer schreibt dort in `cache\` und `data\`.
-2. **`configure.cmd` doppelklicken.** Es fragt nach dem Spieleordner (der Ordner, in dem
-   `game_scarlett_master.exe` liegt) und schreibt `game-dir.txt` daneben. Ohne Nachfrage:
-   `configure.cmd -GameDir "D:\Spiele\DeinSpiel"`. `setup.cmd` erledigt denselben
-   Schritt mit zusätzlichen Prüfungen.
-3. **`start.cmd` doppelklicken.** Das Spiel startet. Beim ersten Start werden
-   `data\7952987A\settings.ini` und der Cache angelegt; der erste Start dauert dadurch
-   länger (Shader-Übersetzung).
-4. **Im Spiel `F10` drücken.** Das Menü zeigt Bildrate, Upscaler, Frame Generation und
-   die Qualitätsstufen. Änderungen wirken sofort und werden in
-   `data\7952987A\settings.ini` gespeichert.
+1. **Unzip.** Extract the ZIP into a folder with write access, e.g.
+   `D:\Games\larp-Zer0-AMD`. Not under `C:\Program Files` and not into a
+   OneDrive-synced folder – the layer writes to `cache\` and `data\` there.
+2. **Double-click `configure.cmd`.** It asks for the game folder (the folder that
+   contains `game_scarlett_master.exe`) and writes `game-dir.txt` next to it. Without a
+   prompt: `configure.cmd -GameDir "D:\Games\YourGame"`. `setup.cmd` performs the same
+   step with additional checks.
+3. **Double-click `start.cmd`.** The game launches. On the first launch
+   `data\7952987A\settings.ini` and the cache are created; the first launch therefore
+   takes longer (shader translation).
+4. **Press `F10` in game.** The menu shows frame rate, upscaler, frame generation and
+   the quality levels. Changes take effect immediately and are saved to
+   `data\7952987A\settings.ini`.
 
-Vorher prüfen, ohne das Spiel zu starten:
+Check beforehand, without launching the game:
 
 ```
 start.cmd -Check
 ```
 
-Das zeigt Spieleordner, Daten-/Cache-Pfade, alle `LARP_*`-Variablen und die
-Kommandozeile, mit der der Titel gestartet würde. Exit-Code 0 = alles aufgelöst.
+That shows the game folder, data/cache paths, all `LARP_*` variables and the command
+line the title would be started with. Exit code 0 = everything resolved.
 
 ---
 
-## Vorgaben des Pakets
+## Package defaults
 
-| Einstellung | Wert | Wo |
+| Setting | Value | Where |
 |---|---|---|
-| Bildrate | 30 fps (Xbox-Wert) | `config\options.ini`, `config\settings.ini` |
-| Upscaler | FSR, Modus Performance (intern 1920×1080 bei 4K) | `config\settings.ini` |
-| Frame Generation | 2× über **XeSS** (30 → 60 gezeigte Bilder) | `config\settings.ini` |
-| Fenstermodus | Borderless (kein Moduswechsel bei Alt-Tab) | `config\user.env` |
-| Pacing | `LARP_EVEN_PACING=1`, PSO-Warten auf 4 ms gekappt | `config\user.env` |
+| Frame rate | 30 fps (Xbox value) | `config\options.ini`, `config\settings.ini` |
+| Upscaler | FSR, Performance mode (1920×1080 internal at 4K) | `config\settings.ini` |
+| Frame generation | 2× via **XeSS** (30 → 60 displayed frames) | `config\settings.ini` |
+| Window mode | Borderless (no mode switch on Alt-Tab) | `config\user.env` |
+| Pacing | `LARP_EVEN_PACING=1`, PSO waits capped at 4 ms | `config\user.env` |
 
-Alle vier Bildschalter sind im F10-Menü änderbar; das Paket erzwingt sie nicht über
-Umgebungsvariablen. Wer die Vorgaben zurücksetzen will, löscht
-`data\7952987A\settings.ini` und startet neu.
+All four display switches can be changed in the F10 menu; the package does not force
+them through environment variables. To restore the defaults, delete
+`data\7952987A\settings.ini` and restart.
 
-Feintuning für andere Hardware steht auskommentiert in `config\user.env`
-(Thread-Anzahl, gehaltene Mips) und `config\options.ini` (`stream_budget` für volllaufenden
-VRAM). Jede Zeile dort ist kommentiert.
+Fine-tuning for other hardware is provided but commented out in `config\user.env`
+(thread count, retained mips) and `config\options.ini` (`stream_budget` for overflowing
+VRAM). Every line there is commented.
 
 ---
 
-## Logs und Messungen
+## Logs and measurements
 
-- `logs\play.log` – Standardausgabe und Fehlerausgabe des Layers, pro Start überschrieben.
-  Hier steht auch, ob FSR, FSR-Frame-Generation und die Ersatzshader geladen wurden.
-  Zeilen wie `unknown key ... ignored` sind erwartet: das mitgelieferte Binary kennt
-  einen Teil der Schlüssel aus `settings.ini` nicht.
-- `logs\frames-<Datum>-<Zeit>.csv` – nur mit `-Measure`.
+- `logs\play.log` – standard output and error output of the layer, overwritten on each
+  launch. It also records whether FSR, FSR frame generation and the replacement shaders
+  were loaded. Lines such as `unknown key ... ignored` are expected: the bundled binary
+  does not recognise some of the keys from `settings.ini`.
+- `logs\frames-<date>-<time>.csv` – only with `-Measure`.
 
-Messlauf:
+Measurement run:
 
 ```
 start.cmd -Measure
 ```
 
-Das schreibt pro Titel-Frame eine Zeile mit u. a. `dt_us` (Intervall zwischen zwei
-Titel-Frames in µs). Auswertung: `dt_us` sortieren, Median und p95 ablesen; 33 400 µs
-entsprechen 30 fps, 16 700 µs 60 fps. Frame Generation verdoppelt nur die *gezeigten*
-Bilder – die Titel-Frames im Log bleiben bei 30.
+This writes one line per title frame, containing among other things `dt_us` (interval
+between two title frames in µs). Analysis: sort `dt_us`, read off median and p95;
+33,400 µs correspond to 30 fps, 16,700 µs to 60 fps. Frame generation only doubles the
+*displayed* frames – the title frames in the log stay at 30.
 
-Weitere Schalter von `start.ps1`: `-Force` (startet trotz laufender Instanz),
-`-Extra "<argumente>"` (unverändert an `larp.exe`).
+Further switches of `start.ps1`: `-Force` (starts despite a running instance),
+`-Extra "<arguments>"` (passed unchanged to `larp.exe`).
 
 ---
 
-## Aufbau des Pakets
+## Package layout
 
 ```
 larp-Zer0-AMD\
-  setup.cmd                Assistent: prüft, fragt Spieleordner, Preflight
-  configure.cmd            Spieleordner eintragen (einmalig)
-  start.cmd                startet das Spiel
-  start.ps1                Starter: setzt Pfade und Variablen
-  game-dir.txt             entsteht durch configure.cmd / setup.cmd
+  setup.cmd                assistant: checks, asks for game folder, preflight
+  configure.cmd            register game folder (one-time)
+  start.cmd                launches the game
+  start.ps1                launcher: sets paths and variables
+  game-dir.txt             created by configure.cmd / setup.cmd
   bin\
-    larp.exe               der Layer (GPL-3.0-or-later, Code unverändert)
-    configure.ps1          Logik von configure.cmd
-    setup.ps1              Logik von setup.cmd
+    larp.exe               the layer (GPL-3.0-or-later, code unchanged)
+    configure.ps1          logic behind configure.cmd
+    setup.ps1              logic behind setup.cmd
     D3D12\D3D12Core.dll    Agility SDK
-    fsr\                   FidelityFX Upscaler + Frame Generation + Loader
-    xess\                  XeSS-Runtime (libxess.dll, libxess_fg.dll, libxell.dll)
-    shader-replace\        158 Ersatzshader, gehören zu larp.exe
+    fsr\                   FidelityFX upscaler + frame generation + loader
+    xess\                  XeSS runtime (libxess.dll, libxess_fg.dll, libxell.dll)
+    shader-replace\        158 replacement shaders, belong to larp.exe
   config\
-    options.ini            Bildrate, Stream-Budget, FSR-FG-Version
-    settings.ini           Titel- und Layer-Optionen (Vorgabe)
-    user.env               restliche Layer-Schalter
-  mods\README.md           wo Menyoo herkommt (nicht mitgeliefert)
-  data\  cache\  logs\     entstehen beim ersten Start
-  SETUP.md                 Quickstart für Einsteiger, Fehlertabelle
-  DOWNLOAD.md              Download-Links und Release-Text
-  OPTIMIERUNGEN.md         Messungen und offene Hebel
-  NOTICE.md                Lizenz, Herkunft, Fremdkomponenten
-  SHA256SUMS.txt           Prüfsummen aller Dateien
-  BUILD.txt                Build-Datum, Binary-Hash, Herkunft
+    options.ini            frame rate, stream budget, FSR-FG version
+    settings.ini           title and layer options (defaults)
+    user.env               remaining layer switches
+  mods\README.md           where Menyoo comes from (not bundled)
+  data\  cache\  logs\     created on the first launch
+  SETUP.md                 quickstart for beginners, error table
+  DOWNLOAD.md              download links and release text
+  OPTIMIERUNGEN.md         measurements and open levers
+  NOTICE.md                license, provenance, third-party components
+  SHA256SUMS.txt           checksums of all files
+  BUILD.txt                build date, binary hash, provenance
 ```
 
 ---
 
-## Wenn etwas nicht geht
+## When something does not work
 
-| Symptom | Ursache / Lösung |
+| Symptom | Cause / solution |
 |---|---|
-| `FEHLER: game-dir.txt fehlt` | `configure.cmd` wurde nicht ausgeführt. |
-| `Der eingetragene Spieleordner enthält keine game_scarlett_master.exe` | Pfad falsch, Laufwerk nicht verbunden oder Ordner verschoben → `configure.cmd` erneut. |
-| `larp läuft bereits (PID …)` | Eine Instanz läuft noch. Fenster schließen oder `start.cmd -Force`. |
-| Fenster schließt sich sofort | `start.cmd` von der Kommandozeile starten, dann bleibt die Fehlermeldung lesbar. |
-| Frame Generation fehlt / ruckelt | Im F10-Menü `frame_generation` auf `off` oder `frame_generator` auf `fsr` stellen; Treiber prüfen. |
-| Texturen flackern, VRAM voll | `stream_budget` in `config\options.ini` auf z. B. `2000` setzen. |
-| Viele `unknown key`-Warnungen | Erwartet, siehe oben – das Binary ignoriert diese Schlüssel. |
-
----
-
-## English summary
-
-larp-Zer0-AMD is a self-contained, redistributable starter package for the open-source
-*larp* translation layer (GPL-3.0-or-later) that runs an Xbox Series title natively on
-Windows. This is the **AMD branch**: it ships FidelityFX Super Resolution (FSR) upscaling
-and XeSS frame generation, tuned on RDNA3 and intended for RDNA2/3/4 cards, though it also
-runs on NVIDIA (switch to DLSS in the F10 menu). It contains **no game files, no mods and
-no save games** — you point it at your own game folder once with `configure.cmd`, then run
-`start.cmd`. Defaults are 30 fps, FSR Performance and 2× frame generation; all of them can
-be changed at runtime in the in-game F10 menu. Requirements: Windows 10/11 x64, AVX2 CPU,
-AMD RDNA2 or newer (16 GB VRAM recommended). Logs go to `logs\`, and `start.cmd -Measure`
-writes a per-frame CSV.
+| `FEHLER: game-dir.txt fehlt` | `configure.cmd` was not run. |
+| `… enthält keine game_scarlett_master.exe` | Wrong path, drive not connected, or folder moved → run `configure.cmd` again. |
+| `larp läuft bereits (PID …)` | An instance is still running. Close the window or use `start.cmd -Force`. |
+| Window closes immediately | Start `start.cmd` from the command line, then the error message stays readable. |
+| Frame generation missing / stuttering | In the F10 menu set `frame_generation` to `off` or `frame_generator` to `fsr`; check the driver. |
+| Textures flickering, VRAM full | Set `stream_budget` in `config\options.ini` to e.g. `2000`. |
+| Many `unknown key` warnings | Expected, see above – the binary ignores these keys. |

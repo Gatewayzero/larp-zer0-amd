@@ -1,134 +1,115 @@
-# SETUP — larp-Zer0-AMD in vier Schritten
+# SETUP — larp-Zer0-AMD in four steps
 
-Diese Seite ist für Einsteiger: kein Vorwissen, kein Kommandozeilen-Wissen nötig.
-Wer mehr wissen will: `README.md` (Details), `OPTIMIERUNGEN.md` (Messungen),
-`NOTICE.md` (Lizenz und Herkunft).
+This page is for beginners: no prior knowledge, no command-line knowledge required.
+If you want more: `README.md` (details), `OPTIMIERUNGEN.md` (measurements),
+`NOTICE.md` (license and provenance).
 
-**Was du brauchst:** Windows 10 oder 11 (64 Bit), eine eigene rechtmäßige Kopie des
-Spiels, ca. 205 MB Platz für das Paket und **10 GB frei** für den Shader-Cache beim
-ersten Start. Eine CPU mit AVX2 (Intel Haswell / AMD Zen 1 oder neuer).
+**What you need:** Windows 10 or 11 (64-bit), your own legally obtained copy of the
+game, approx. 205 MB of space for the package and **10 GB free** for the shader cache on
+the first launch. A CPU with AVX2 (Intel Haswell / AMD Zen 1 or newer).
 
 ---
 
-## Schritt 1 — Entpacken
+## Step 1 — Unzip
 
-ZIP in einen **eigenen Ordner mit Schreibrechten** entpacken, zum Beispiel
-`D:\Spiele\larp-Zer0-AMD`.
+Extract the ZIP into a **dedicated folder with write access**, for example
+`D:\Games\larp-Zer0-AMD`.
 
-- **Nicht** nach `C:\Program Files` (dort darf das Paket nicht schreiben).
-- **Nicht** in einen OneDrive-synchronisierten Ordner (Synchronisation stört `cache\`).
-- Nach dem Entpacken muss neben `setup.cmd` ein Ordner `bin\` mit `larp.exe` liegen.
-  Fehlt `bin\`, wurde nur ein Teil entpackt.
+- **Not** into `C:\Program Files` (the package is not allowed to write there).
+- **Not** into a OneDrive-synced folder (synchronisation interferes with `cache\`).
+- After extracting, a folder `bin\` containing `larp.exe` must sit next to `setup.cmd`.
+  If `bin\` is missing, only part of the archive was extracted.
 
-> **Screenshot-Platzhalter:** `![Schritt 1: ZIP entpacken](docs/screenshots/01-entpacken.png)`
-> *Bildinhalt: Explorer mit „Alle extrahieren…“, Zielordner `D:\Spiele\larp-Zer0-AMD`.*
+> **Screenshot placeholder:** `![Step 1: unzip the ZIP](docs/screenshots/01-unzip.png)`
+> *Image content: Explorer with "Extract All…", destination folder `D:\Games\larp-Zer0-AMD`.*
 
-## Schritt 2 — `setup.cmd` doppelklicken
+## Step 2 — Double-click `setup.cmd`
 
-Der Assistent prüft Windows und die Paketdateien, fragt nach dem Spieleordner und
-macht den Preflight. Er startet **nichts** und ändert nichts außerhalb des Paketordners.
+The assistant checks Windows and the package files, asks for the game folder and runs
+the preflight. It starts **nothing** and changes nothing outside the package folder.
 
-Gefragt wird nach dem Ordner, in dem **`game_scarlett_master.exe`** liegt — also der
-oberste Spieleordner, nicht ein Unterordner davon. Im Dialog dorthin navigieren oder
-den Pfad aus der Explorer-Adresszeile einfügen.
+You are asked for the folder that contains **`game_scarlett_master.exe`** — that is the
+top-level game folder, not a subfolder of it. Navigate there in the dialog or paste the
+path from the Explorer address bar.
 
-Ohne Rückfragen (z. B. für eine Verknüpfung oder ein Skript):
+Without any prompts (e.g. for a shortcut or a script):
 
 ```
-setup.cmd -GameDir "D:\Spiele\DeinSpiel"
-setup.cmd -GameDir "D:\Spiele\DeinSpiel" -Shortcut
+setup.cmd -GameDir "D:\Games\YourGame"
+setup.cmd -GameDir "D:\Games\YourGame" -Shortcut
 ```
 
-`-Shortcut` legt zusätzlich eine Verknüpfung „larp-Zer0-AMD starten“ auf den Desktop.
+`-Shortcut` additionally places a shortcut "Start larp-Zer0-AMD" on the desktop.
 
-> **Screenshot-Platzhalter:** `![Schritt 2: setup.cmd](docs/screenshots/02-setup.png)`
-> *Bildinhalt: Konsolenfenster mit „1/5 Windows und Prozessor“ bis „Fertig.“, grüne [ok]-Zeilen.*
+> **Screenshot placeholder:** `![Step 2: setup.cmd](docs/screenshots/02-setup.png)`
+> *Image content: console window from "1/5 Windows and processor" to "Fertig.", with green [ok] lines.*
 
-Exit-Codes des Assistenten: `0` = fertig, `1` = Voraussetzung fehlt (Windows-Version,
-64 Bit, Paketdateien, Preflight), `2` = kein Spieleordner angegeben.
+Exit codes of the assistant: `0` = done, `1` = requirement missing (Windows version,
+64-bit, package files, preflight), `2` = no game folder specified.
 
-## Schritt 3 — `start.cmd` doppelklicken
+## Step 3 — Double-click `start.cmd`
 
-Das Spiel startet. Der **erste Start dauert länger** (Shader-Übersetzung, Cache wird
-angelegt). Danach liegt der Cache in `cache\` und der Start ist schnell.
+The game launches. The **first launch takes longer** (shader translation, the cache is
+created). After that the cache lives in `cache\` and launching is fast.
 
-Vorher prüfen, ohne das Spiel zu starten:
+Check beforehand, without launching the game:
 
 ```
 start.cmd -Check
 ```
 
-Das zeigt Spieleordner, Daten-/Cache-Pfade, alle `LARP_*`-Variablen und die
-Kommandozeile. Exit-Code `0` = alles aufgelöst. `-Check` legt nichts an.
+That shows the game folder, data/cache paths, all `LARP_*` variables and the command
+line. Exit code `0` = everything resolved. `-Check` creates nothing.
 
-> **Screenshot-Platzhalter:** `![Schritt 3: start.cmd -Check](docs/screenshots/03-check.png)`
-> *Bildinhalt: Ausgabe von `start.cmd -Check` mit Pfadliste und `exit 0`.*
+> **Screenshot placeholder:** `![Step 3: start.cmd -Check](docs/screenshots/03-check.png)`
+> *Image content: output of `start.cmd -Check` with a path list and `exit 0`.*
 
-## Schritt 4 — Im Spiel `F10` drücken
+## Step 4 — Press `F10` in game
 
-Das Menü zeigt Bildrate, Upscaler, Frame Generation und die Qualitätsstufen.
-Vorgaben des Pakets: **30 fps**, **FSR Performance**, **2× Frame Generation über XeSS**.
-Änderungen wirken sofort und landen in `data\7952987A\settings.ini`.
+The menu shows frame rate, upscaler, frame generation and the quality levels.
+Package defaults: **30 fps**, **FSR Performance**, **2× frame generation via XeSS**.
+Changes take effect immediately and end up in `data\7952987A\settings.ini`.
 
-Messlauf (eine CSV-Zeile pro Titel-Frame in `logs\`):
+Measurement run (one CSV line per title frame in `logs\`):
 
 ```
 start.cmd -Measure
 ```
 
-> **Screenshot-Platzhalter:** `![Schritt 4: F10-Menü](docs/screenshots/04-f10.png)`
-> *Bildinhalt: F10-Overlay im Spiel mit Frame-Rate, Upscaler und Frame-Generation-Zeile.*
+> **Screenshot placeholder:** `![Step 4: F10 menu](docs/screenshots/04-f10.png)`
+> *Image content: F10 overlay in game with frame rate, upscaler and frame generation line.*
 
 ---
 
-## Windows-Grafikeinstellungen (einmal, empfohlen)
+## Windows graphics settings (once, recommended)
 
-Windows entscheidet sonst selbst, welche GPU und welches Stromprofil das Programm
-bekommt. Bei einem Notebook mit zwei Grafikchips ist das der häufigste Grund für
-„läuft, aber ruckelt“.
+Otherwise Windows decides on its own which GPU and which power profile the program
+gets. On a laptop with two graphics chips this is the most common reason for
+"it runs, but stutters".
 
-1. **Einstellungen → System → Bildschirm → Grafik** (Windows 11) bzw.
-   **Grafikeinstellungen** (Windows 10).
-2. **Anwendung hinzufügen → Durchsuchen** → `larp-Zer0-AMD\bin\larp.exe`.
-3. Auf **Optionen** → **Hohe Leistung** stellen (die dedizierte AMD-Karte).
-4. Zusätzlich: **Einstellungen → System → Netzbetrieb & Akku → Energiemodus** auf
-   „Beste Leistung“ (am Netzteil).
-5. AMD Adrenalin aktuell halten. FSR Frame Generation braucht einen Treiber, der sie
-   anbietet; bei alten Treibern bleibt das Bild bei 30 fps.
+1. **Settings → System → Display → Graphics** (Windows 11) or
+   **Graphics settings** (Windows 10).
+2. **Add an app → Browse** → `larp-Zer0-AMD\bin\larp.exe`.
+3. Under **Options** → set to **High performance** (the dedicated AMD card).
+4. In addition: **Settings → System → Power & battery → Power mode** set to
+   "Best performance" (on mains power).
+5. Keep AMD Adrenalin up to date. FSR frame generation needs a driver that offers it;
+   with old drivers the image stays at 30 fps.
 
-Spieleordner, `data\`, `cache\` und `logs\` bleiben davon unberührt.
+The game folder, `data\`, `cache\` and `logs\` are not affected by this.
 
 ---
 
-## Wenn etwas nicht geht
+## When something does not work
 
-| Symptom | Ursache | Lösung |
+| Symptom | Cause | Solution |
 |---|---|---|
-| `FEHLER: game-dir.txt fehlt` oder „kein Spieleordner angegeben“ | `setup.cmd`/`configure.cmd` wurde nicht ausgeführt oder abgebrochen. | `setup.cmd` doppelklicken; oder `setup.cmd -GameDir "D:\Spiele\DeinSpiel"`. Der Ordner muss `game_scarlett_master.exe` direkt enthalten. |
-| `game_scarlett_master.exe nicht gefunden` / „keine game_scarlett_master.exe“ | Falscher Ordner (eine Ebene zu tief), Laufwerk nicht verbunden, Ordner verschoben. | Den **obersten** Spieleordner wählen. Der Assistent nennt einen Ordner eine Ebene tiefer, wenn er dort fündig wird. |
-| Fehlende DLL: Meldung zu `D3D12Core.dll`, `libxess*.dll`, `amd_fidelityfx_*.dll`, Absturz beim Start | Paket unvollständig entpackt, oder Datei vom Virenscanner entfernt. | ZIP erneut vollständig entpacken (`bin\D3D12`, `bin\fsr`, `bin\xess` müssen existieren). Prüfsummen: `sha256sum -c SHA256SUMS.txt`. |
-| Antivirus blockt / `larp.exe` verschwindet nach dem Entpacken | Unbekannte, unsignierte EXE, die ein fremdes Spiel startet — ein typischer Heuristik-Treffer. | Ordner als Ausnahme hinzufügen (Defender: *Viren- & Bedrohungsschutz → Einstellungen → Ausschlüsse*). Datei aus dem ZIP wiederherstellen. Prüfsumme gegen `SHA256SUMS.txt` bestätigt, dass die Datei unverändert ist. |
-| Absturz sofort beim Start, Meldung zu `AVX2` / „illegal instruction“ | CPU ohne AVX2 (vor Intel Haswell bzw. AMD Zen 1). | Keine Einstellung hilft; das Paket braucht AVX2. Auf einem Rechner mit AVX2 nutzen. |
-| Ruckeln, Texturen flackern, VRAM voll, „out of memory“ | VRAM zu klein für die Vorgaben (16 GB empfohlen, 8 GB kritisch). | In `config\options.ini` `stream_budget = 2000` setzen; im F10-Menü `texture_detail` auf „1 level down“, `frame_generation` auf `off`. |
+| `FEHLER: game-dir.txt fehlt` or `kein Spieleordner angegeben` | `setup.cmd`/`configure.cmd` was not run or was cancelled. | Double-click `setup.cmd`; or `setup.cmd -GameDir "D:\Games\YourGame"`. The folder must contain `game_scarlett_master.exe` directly. |
+| `game_scarlett_master.exe nicht gefunden` / `keine game_scarlett_master.exe` | Wrong folder (one level too deep), drive not connected, folder moved. | Choose the **top-level** game folder. The assistant names a folder one level deeper if it finds the executable there. |
+| Missing DLL: message about `D3D12Core.dll`, `libxess*.dll`, `amd_fidelityfx_*.dll`, crash on launch | Package extracted incompletely, or file removed by the antivirus scanner. | Extract the ZIP completely again (`bin\D3D12`, `bin\fsr`, `bin\xess` must exist). Checksums: `sha256sum -c SHA256SUMS.txt`. |
+| Antivirus blocks it / `larp.exe` disappears after extracting | Unsigned unknown EXE that launches a third-party game — a typical heuristic hit. | Add the folder as an exclusion (Defender: *Virus & threat protection → Manage settings → Exclusions*). Restore the file from the ZIP. The checksum against `SHA256SUMS.txt` confirms the file is unchanged. |
+| Crash immediately on launch, message about `AVX2` / "illegal instruction" | CPU without AVX2 (pre Intel Haswell or AMD Zen 1). | No setting helps; the package requires AVX2. Use it on a machine with AVX2. |
+| Stuttering, flickering textures, VRAM full, "out of memory" | VRAM too small for the defaults (16 GB recommended, 8 GB critical). | In `config\options.ini` set `stream_budget = 2000`; in the F10 menu set `texture_detail` to "1 level down", `frame_generation` to `off`. |
 
-Weitere Symptome (doppelte Instanz, sofort schließendes Fenster, viele
-`unknown key`-Warnungen) stehen in der Tabelle in `README.md`.
-
----
-
-## English summary
-
-larp-Zer0-AMD is a self-contained starter package for the open-source *larp*
-translation layer (GPL-3.0-or-later) that runs an Xbox Series title natively on
-Windows. Unzip it into a writable folder (not `Program Files`, not a OneDrive-synced
-folder), double-click `setup.cmd`, and point it at the folder that contains
-`game_scarlett_master.exe`; the assistant checks Windows 10/11 x64 and the package
-files, writes `game-dir.txt`, runs a preflight (`start.ps1 -Check`) that starts
-nothing, and optionally creates a desktop shortcut (`-Shortcut`). Then double-click
-`start.cmd`; the first launch is slower because shaders are compiled into `cache\`.
-Press `F10` in game to change frame rate, upscaler and frame generation; run
-`start.cmd -Measure` for a per-frame CSV in `logs\`. Requirements: Windows 10/11 x64,
-an AVX2 CPU, an AMD RDNA2/3/4 card (16 GB VRAM recommended; NVIDIA works but is not
-the target). In Windows graphics settings, set `bin\larp.exe` to *High performance*.
-The package contains no game files, no saves and no mods. Source code:
-<https://github.com/Gatewayzero/larp-zer0-amd>.
+Further symptoms (duplicate instance, window closing immediately, many
+`unknown key` warnings) are listed in the table in `README.md`.

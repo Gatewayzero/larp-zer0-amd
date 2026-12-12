@@ -1,67 +1,68 @@
-# larp-Zer0-AMD — Download und Release-Text
+# larp-Zer0-AMD — Download and Release Notes
 
-Diese Datei ist die Vorlage für die Release-Beschreibung auf GitHub.
+This file is the template for the release description on GitHub.
 
 ## Download
 
 ZIP: <https://github.com/Gatewayzero/larp-zer0-amd/releases/latest>
 
-SHA-256: steht auf der Release-Seite und in `larp-Zer0-AMD.zip.sha256` neben dem
-ZIP. Ein ZIP kann seinen eigenen Hash nicht enthalten — sobald er hineingeschrieben
-wird, ändert sich der Hash wieder. Verbindlich sind daher immer diese beiden Quellen.
+SHA-256: published on the release page and in `larp-Zer0-AMD.zip.sha256` next to
+the ZIP. A ZIP cannot contain its own hash — as soon as the hash is written into
+the archive, the hash changes again. Those two sources are therefore always the
+authoritative ones.
 
-Größe entpackt: 205 MB (184 Dateien) · Lizenz: GPL-3.0-or-later · Stand: 12.12.2026
+Unpacked size: 205 MB (184 files) · License: GPL-3.0-or-later · Build date: 2026-12-12
 
-## Quellcode
+## Source code
 
-Repository: <https://github.com/Gatewayzero/larp-zer0-amd> · Zweig `main`
+Repository: <https://github.com/Gatewayzero/larp-zer0-amd> · branch `main`
 
-Ausgangsstand des Binaries ist `larp-amd-enhanced`, Commit `eedc6c3`. Alle
-Änderungen daran sind im Repository als Commit bzw. Patch nachvollziehbar — auch
-die 238 ersetzten Bytes in den eingebetteten Pfad-Strings (siehe `NOTICE.md`).
+The binary is based on `larp-amd-enhanced`, commit `eedc6c3`. Every change on top
+of that baseline is traceable in the repository as a commit or patch — including
+the 238 replaced bytes in the embedded path strings (see `NOTICE.md`).
 
-## Was das ist
+## What this is
 
-Startpaket für den **larp**-Translationslayer, der ein Xbox-Series-Spiel unter
-Windows nativ startet. AMD-Zweig: FidelityFX Super Resolution plus XeSS-Frame-
-Generation, gemessen auf einer Radeon RX 7900 XT.
+Starter package for the **larp** translation layer, which launches an Xbox Series
+game natively on Windows. AMD branch: FidelityFX Super Resolution plus XeSS Frame
+Generation, measured on a Radeon RX 7900 XT.
 
-Enthalten: Layer (`bin\larp.exe`), DirectX-12-Agility-SDK, FSR- und XeSS-Laufzeit,
-158 Ersatzshader, Konfiguration, Startskripte, Setup-Assistent.
+Included: the layer (`bin\larp.exe`), the DirectX 12 Agility SDK, the FSR and XeSS
+runtimes, 158 replacement shaders, configuration, launch scripts, setup wizard.
 
-**Nicht** enthalten: Spieldateien, Spielstände, Logs, Menyoo oder andere Mods.
-Eine eigene, rechtmäßige Kopie des Spiels ist Voraussetzung.
+**Not** included: game files, save games, logs, Menyoo or other mods.
+Your own legitimate copy of the game is required.
 
-## Installation in drei Schritten
+## Three-step install
 
-1. ZIP entpacken (nicht nach `C:\Program Files`, nicht in einen OneDrive-Ordner).
-2. `setup.cmd` doppelklicken, Spieleordner wählen (der Ordner mit
-   `game_scarlett_master.exe`). Der Assistent prüft Windows, Paketdateien und
-   Spieleordner und macht einen Preflight, der nichts startet.
-3. `start.cmd` doppelklicken. Der erste Start dauert länger (Shader-Übersetzung).
-   Im Spiel zeigt `F10` das Bild-Menü. `start.cmd -Measure` schreibt ein Frame-Log.
+1. Unpack the ZIP (not into `C:\Program Files`, not into a OneDrive folder).
+2. Double-click `setup.cmd` and select the game folder (the folder containing
+   `game_scarlett_master.exe`). The wizard checks Windows, the package files and
+   the game folder, and runs a preflight that starts nothing.
+3. Double-click `start.cmd`. The first launch takes longer (shader translation).
+   In-game, `F10` opens the image menu. `start.cmd -Measure` writes a frame log.
 
-Details, Fehlertabelle und Windows-Grafikeinstellungen: `SETUP.md`.
-Vorgaben: 30 fps, FSR Performance, 2× Frame Generation über XeSS.
+Details, troubleshooting table and Windows graphics settings: `SETUP.md`.
+Defaults: 30 fps, FSR Performance, 2× frame generation via XeSS.
 
-## Voraussetzungen
+## Requirements
 
-- Windows 10 oder 11, 64 Bit
-- CPU mit AVX2 (Intel Haswell / AMD Zen 1 oder neuer)
-- AMD RDNA2/3/4 empfohlen (16 GB VRAM), NVIDIA läuft, ist aber nicht der Zielpfad
-- 205 MB für das Paket, 10 GB frei für den Shader-Cache beim ersten Start
-- Aktueller Grafiktreiber
+- Windows 10 or 11, 64-bit
+- CPU with AVX2 (Intel Haswell / AMD Zen 1 or newer)
+- AMD RDNA2/3/4 recommended (16 GB VRAM); NVIDIA works but is not the target path
+- 205 MB for the package, 10 GB free for the shader cache on first launch
+- Current graphics driver
 
-## Prüfsummen
+## Checksums
 
-Alle Dateien einzeln: `SHA256SUMS.txt` im Paket, prüfen mit
+Every file individually: `SHA256SUMS.txt` in the package, verify with
 
 ```
 sha256sum -c SHA256SUMS.txt
 ```
 
-## Keine Verbindung zum Spielehersteller
+## No affiliation with the game's manufacturer
 
-Dieses Paket steht in keiner Verbindung zum Hersteller oder Publisher des Spiels
-und wird von ihm weder unterstützt noch gebilligt. Marken- und Produktnamen gehören
-ihren jeweiligen Inhabern. Lizenz und Herkunft: `NOTICE.md`.
+This package is not affiliated with the manufacturer or publisher of the game, and
+is neither supported nor endorsed by them. Trademarks and product names belong to
+their respective owners. License and provenance: `NOTICE.md`.

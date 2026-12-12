@@ -1,72 +1,69 @@
 # NOTICE — larp-Zer0-AMD
 
-## Lizenz
+## License
 
-`bin\larp.exe` und die von ihm geladenen Skripte dieses Pakets stehen unter der
-**GNU General Public License, Version 3 oder später (GPL-3.0-or-later)**.
+`bin\larp.exe` and the scripts of this package that it loads are licensed under the
+**GNU General Public License, version 3 or later (GPL-3.0-or-later)**.
 
-Der vollständige Lizenztext liegt unter <https://www.gnu.org/licenses/gpl-3.0.txt>.
-Es gilt: Weitergabe und Veränderung sind erlaubt, solange der Quellcode verfügbar bleibt
-und diese Lizenz mitgegeben wird. Es gibt keine Gewährleistung.
+The complete license text is available at <https://www.gnu.org/licenses/gpl-3.0.txt>.
+Redistribution and modification are permitted as long as the source code remains
+available and this license is included. There is no warranty.
 
-## Herkunft
+## Provenance
 
-Der Layer ist aus mehreren offenen Vorgängern hervorgegangen:
+The layer emerged from several open predecessor projects:
 
-- **VIctory** von *Marvisak* — der ursprüngliche Layer, auf dem die HLE-Schicht aufbaut
-- **Darner** — Folgeprojekt derselben Linie
-- **larp** — der Fork, dessen Quellbaum diesem Binary zugrunde liegt
-  (Zweig `larp-amd-enhanced`, Commit `eedc6c3`, lokal gebaut am 12.12.2026)
-- **Weitere frühere Builds derselben Linie** — als Referenz für Verhalten und Schalter
-  herangezogen; es wurde kein Code daraus übernommen
+- **VIctory** by *Marvisak* — the original layer that the HLE layer builds on
+- **Darner** — a follow-up project in the same line
+- **larp** — the fork whose source tree this binary is based on
+  (branch `larp-amd-enhanced`, commit `eedc6c3`, built locally on 2026-12-12)
+- **Other earlier builds in the same line** — consulted as a reference for behavior
+  and switches; no code was taken from them
 
-Dieses Paket ist eine **Weiterverteilung** des Builds, keine eigene Entwicklung des
-Layers. Am Code der Binärdatei wurde nichts geändert; ersetzt sind ausschließlich
-238 Bytes in eingebetteten Pfad-Strings (Benutzername, Installationsordner), die
-nie zur Laufzeit ausgegeben werden. Startskripte und Konfiguration wurden generisch
-neu geschrieben, damit das Paket auf fremden Rechnern startbar ist. SHA-256 siehe
-`BUILD.txt` und `SHA256SUMS.txt`.
+This package is a **redistribution** of the build, not an original development of the
+layer. Nothing in the binary's code was changed; the only modifications are 238 bytes
+in embedded path strings (user name, installation folder), which are never emitted at
+runtime. The launch scripts and configuration were rewritten generically so that the
+package can start on other machines. For SHA-256 see `BUILD.txt` and `SHA256SUMS.txt`.
 
-## Quellcode
+## Source code
 
-Der vollständige, zur GPL passende Quellcode dieses Pakets ist öffentlich einsehbar unter
+The complete source code of this package, as required by the GPL, is publicly available at
 
     https://github.com/Gatewayzero/larp-zer0-amd
 
-(Projekt-ID 90222938, Gruppe `gateway-zer0-group`, Zweig `main`). Dort liegt der
-Quellbaum vollständig: der Layer, seine Startskripte, die Konfiguration und die
-Erzeugung der Ersatzshader.
+(project ID 90222938, group `gateway-zer0-group`, branch `main`). The full source tree
+is kept there: the layer, its launch scripts, the configuration and the generation of
+the replacement shaders.
 
-Ausgangsstand des Binaries ist der Zweig `larp-amd-enhanced`, Commit `eedc6c3`.
-Alle Änderungen gegenüber diesem Stand — auch die 238 ersetzten Bytes in den
-eingebetteten Pfad-Strings und die generisch neu geschriebenen Startskripte —
-sind im Repository als Commit bzw. Patch nachvollziehbar. Wer das Paket
-weitergeben will, kann Quelle und Binärdatei damit zur Deckung bringen
-(`git log`, `git diff eedc6c3..main`).
+The binary is based on the `larp-amd-enhanced` branch, commit `eedc6c3`. All changes
+relative to that baseline — including the 238 replaced bytes in the embedded path
+strings and the generically rewritten launch scripts — are traceable in the repository
+as a commit or patch. Anyone who wants to redistribute the package can reconcile
+source and binary with them (`git log`, `git diff eedc6c3..main`).
 
-## Fremdkomponenten (nicht unter der GPL)
+## Third-party components (not under the GPL)
 
-Diese Dateien sind unverändert übernommen und unterliegen den Lizenzen ihrer Hersteller:
+These files are included unmodified and are subject to their manufacturers' licenses:
 
-| Datei / Ordner | Hersteller | Hinweis |
+| File / folder | Manufacturer | Note |
 |---|---|---|
-| `bin\fsr\amd_fidelityfx_*.dll` | Advanced Micro Devices | AMD FidelityFX SDK (MIT-Lizenz); Weitergabe der unveränderten DLLs zulässig |
-| `bin\xess\libxess.dll`, `libxess_fg.dll`, `libxell.dll` | Intel | Intel XeSS SDK; Nutzung und Weitergabe nach den Bedingungen der Intel-Lizenz |
-| `bin\D3D12\D3D12Core.dll` | Microsoft | DirectX 12 Agility SDK (MIT-Lizenz) |
-| `bin\shader-replace\*` | aus dem larp-Projekt erzeugt | Ergebnis der Shader-Übersetzung; unterliegt der GPL des Projekts |
+| `bin\fsr\amd_fidelityfx_*.dll` | Advanced Micro Devices | AMD FidelityFX SDK (MIT license); redistribution of the unmodified DLLs is permitted |
+| `bin\xess\libxess.dll`, `libxess_fg.dll`, `libxell.dll` | Intel | Intel XeSS SDK; use and redistribution subject to the terms of the Intel license |
+| `bin\D3D12\D3D12Core.dll` | Microsoft | DirectX 12 Agility SDK (MIT license) |
+| `bin\shader-replace\*` | generated from the larp project | output of the shader translation; subject to the project's GPL |
 
-Wer das Paket ohne XeSS-Frame-Generation betreiben will, kann `bin\xess\` löschen; im
-F10-Menü ist dann `frame_generator = fsr` zu wählen.
+To run the package without XeSS Frame Generation, you can delete `bin\xess\`; in the
+F10 menu, select `frame_generator = fsr` instead.
 
-## Keine Verbindung zum Spielehersteller
+## No affiliation with the game's manufacturer
 
-Dieses Paket steht in **keiner Verbindung** zum Hersteller oder Publisher des Spiels und
-wird von ihm weder unterstützt noch gebilligt. Es enthält keine Spieldateien, keine
-Spielstände und keine urheberrechtlich geschützten Spielinhalte. Voraussetzung für die
-Nutzung ist eine eigene, rechtmäßige Kopie des Spiels. Marken- und Produktnamen gehören
-ihren jeweiligen Inhabern.
+This package is in **no way affiliated** with the manufacturer or publisher of the game
+and is neither supported nor endorsed by them. It contains no game files, no save games
+and no copyrighted game content. Use requires your own legitimate copy of the game.
+Trademarks and product names belong to their respective owners.
 
 ## Mods
 
-Mods sind **nicht** enthalten. Der Link in `mods\README.md` führt auf das Originalprojekt;
-Download und Nutzung erfolgen dort nach dessen Bedingungen.
+Mods are **not** included. The link in `mods\README.md` points to the original project;
+downloads and use there are governed by its terms.

@@ -1,23 +1,23 @@
-# Mods — nicht mitgeliefert
+# Mods — not bundled
 
-Dieses Paket enthält **keine** Mods. Der Ordner `mods\` ist leer und dient nur als
-Ablage, falls du selbst etwas nachrüsten willst.
+This package contains **no** mods. The folder `mods\` is empty and only serves as
+a drop location in case you want to add something yourself.
 
 ## Menyoo DX12 v4.1.0
 
-Bezug: <https://github.com/joeplenty/menyoo-dx12/releases/tag/v4.1.0>
+Source: <https://github.com/joeplenty/menyoo-dx12/releases/tag/v4.1.0>
 (ZIP `Menyoo-DX12-v4.1.0-Windows-x64.zip`,
 SHA-256 `C9B9ACE451625317C0C6F562290246F4B72B9CB0573E951F7CEC2DA9895D0C1F`)
 
-Lade Menyoo dort selbst herunter; es ist aus lizenzrechtlichen Gründen nicht Teil dieses
-Pakets.
+Download Menyoo there yourself; for licensing reasons it is not part of this
+package.
 
-Entpacken nach dem "mods folder mode": `MenyooDX12.dll` und den Ordner `menyooStuff\`
-nach `mods\` legen (`mods\MenyooDX12.dll`, `mods\menyooStuff\...`). Menyoo hängt sich
-dann selbst an DXGI; `dxgi.dll` im Spieleordner bleibt unangetastet.
+Unpack in "mods folder mode": place `MenyooDX12.dll` and the folder `menyooStuff\`
+into `mods\` (`mods\MenyooDX12.dll`, `mods\menyooStuff\...`). Menyoo then
+hooks itself into DXGI; `dxgi.dll` in the game folder stays untouched.
 
-Menyoo öffnet standardmäßig mit **F4** — F7 ist im Layer die First-Person-Umschaltung.
-Wer F7 gewohnt ist, ändert die Taste in `mods\menyooStuff\menyooConfig.ini`.
+Menyoo opens with **F4** by default — F7 is the first-person toggle in the layer.
+Anyone used to F7 changes the key in `mods\menyooStuff\menyooConfig.ini`.
 
-Nicht enthaltene Mods und ihre Gründe stehen im Ursprungs-Build; hier gilt: fremde
-Inhalte werden nicht weitergegeben, sondern nur verlinkt.
+Mods not included and the reasons for that are in the original build; the rule here:
+third-party content is not passed on, only linked.

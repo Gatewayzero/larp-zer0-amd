@@ -1,59 +1,59 @@
-larp-Zer0-AMD — Build-Notiz
+larp-Zer0-AMD — Build note
 ===========================
 
-Erzeugt:        12.12.2026, 07:35 (Europe/Berlin)
-Paket:          larp-Zer0-AMD 1.0 — AMD-Zweig (FSR + XeSS), Zielgruppe RDNA2/3/4
-Zweck:          verteilbares Startpaket ohne Spieldateien, Spielstände, Logs und
-                ohne persönliche Pfade; Spieleordner wird per configure.cmd gesetzt
+Created:        12.12.2026, 07:35 (Europe/Berlin)
+Package:        larp-Zer0-AMD 1.0 — AMD branch (FSR + XeSS), target audience RDNA2/3/4
+Purpose:        distributable starter package without game files, saves, logs and
+                without personal paths; the game folder is set via configure.cmd
 
-Herkunft:       Aus einem lokalen Entwicklungs-Build (12.12.2026) übernommen:
-                Binaries, FSR-/XeSS-/D3D12-Laufzeit und Ersatzshader, dazu
-                Startskripte und Konfiguration generisch neu geschrieben.
+Origin:         Taken over from a local development build (12.12.2026):
+                binaries, FSR/XeSS/D3D12 runtime and replacement shaders, plus
+                start scripts and configuration rewritten generically.
 
 Binary
 ------
-Datei:          bin\larp.exe
-Größe:          14405632 Byte
+File:           bin\larp.exe
+Size:           14405632 bytes
 SHA-256:        0b7ebc6e2e71da9144676696fa0373770911ad2b720417cb7f18f13438cc00aa
-Herkunft:       larp-Layer, GPL-3.0-or-later
-Unverändert:    Funktion und Code ja; 238 Bytes in eingebetteten Pfad-Strings
-                ersetzt (siehe "Pfad-Bereinigung" unten). Kein Code geändert,
-                kein Offset verschoben.
+Origin:         larp-Layer, GPL-3.0-or-later
+Unchanged:      function and code yes; 238 bytes in embedded path strings
+                replaced (see "Path cleanup" below). No code changed,
+                no offset shifted.
 
-Weitere Laufzeit-Bestandteile
------------------------------
+Other runtime components
+------------------------
 bin\D3D12\D3D12Core.dll     Microsoft Agility SDK
 bin\fsr\                    AMD FidelityFX (Upscaler 4.1.2, FrameGen 4.0.2, Loader 2.3.0)
 bin\xess\                   Intel XeSS (libxess, libxess_fg, libxell)
-bin\shader-replace\         158 Ersatzshader (gehören zu bin\larp.exe)
+bin\shader-replace\         158 replacement shaders (belong to bin\larp.exe)
 
-Nicht enthalten: Spieldateien, Spielstände, Logs/Messreihen, Menyoo und andere Mods,
-weitere Binärvarianten aus dem Entwicklungszweig.
+Not included:   game files, saves, logs/measurement series, Menyoo and other mods,
+                further binary variants from the development branch.
 
-Hinweis zu Strings im Binary
+Note on strings in the binary
+-----------------------------
+bin\larp.exe contains build artifacts from Rust panic tables, among them
+Cargo registry paths in the form C:\Users\<name>\.cargo\registry\... .
+These strings are never printed at runtime and never written to logs;
+they are pure path references from the compilation process (file and line reference
+for panic messages). The user name in them is replaced by the equally long
+placeholder "user0", the previously used install folder by
+an equally long placeholder. All text files of the package are free of
+personal paths; this is proven by grep (see below).
+
+Personal paths in text files
 ----------------------------
-bin\larp.exe enthält Build-Artefakte aus Rust-Panic-Tabellen, darunter
-Cargo-Registry-Pfade in der Form C:\Users\<name>\.cargo\registry\... .
-Diese Strings werden nie zur Laufzeit ausgegeben und nie in Logs geschrieben;
-sie sind reine Pfadangaben aus dem Übersetzungsvorgang (Datei- und Zeilenbezug
-für Panic-Meldungen). Der Benutzername darin ist durch den gleich langen
-Platzhalter "user0" ersetzt, der früher benutzte Installationsordner durch
-einen gleich langen Platzhalter. Alle Textdateien des Pakets sind frei von
-persönlichen Pfaden; das ist per grep belegt (siehe unten).
+0 matches. All text files of the package were checked (*.md, *.ini, *.env,
+*.ps1, *.cmd, *.txt): the user name of the build machine, its machine name,
+the path C:\Users\<user>, the folder name of the old install folder and
+the names of the internal build variants. Only binary files are excepted,
+whose bytes must stay unchanged apart from the path strings.
 
-Persönliche Pfade in Textdateien
----------------------------------
-0 Treffer. Geprüft wurden über alle Textdateien des Pakets (*.md, *.ini, *.env,
-*.ps1, *.cmd, *.txt): der Benutzername des Build-Rechners, sein Rechnername,
-der Pfad C:\Users\<benutzer>, der Ordnername des alten Installationsordners und
-die Namen der internen Build-Varianten. Ausgenommen sind nur Binärdateien,
-deren Bytes bis auf die Pfad-Strings unverändert bleiben müssen.
+Checksums:      SHA256SUMS.txt (all files except this list itself)
+                Verify with: sha256sum -c SHA256SUMS.txt
 
-Prüfsummen:     SHA256SUMS.txt (alle Dateien ausser dieser Liste selbst)
-                Prüfen mit: sha256sum -c SHA256SUMS.txt
-
-Pfad-Bereinigung (12.12. 07:44): Die Panic-Pfade im Binary enthielten den Benutzernamen des
-Erstellers (238 Vorkommen in .rdata) und den Namen des Installationsordners.
-Ersetzt durch gleich lange Platzhalter ("user0" / Ersatzname gleicher Länge),
-ohne Offset-Verschiebung; danach mit 'larp.exe config' geprüft (Exit 0).
-bin/larp.exe SHA-256 nach Bereinigung: 0b7ebc6e2e71da9144676696fa0373770911ad2b720417cb7f18f13438cc00aa
+Path cleanup (12.12. 07:44): The panic paths in the binary contained the user name of the
+creator (238 occurrences in .rdata) and the name of the install folder.
+Replaced by equally long placeholders ("user0" / replacement name of equal length),
+without offset shift; afterwards checked with 'larp.exe config' (exit 0).
+bin/larp.exe SHA-256 after cleanup: 0b7ebc6e2e71da9144676696fa0373770911ad2b720417cb7f18f13438cc00aa
