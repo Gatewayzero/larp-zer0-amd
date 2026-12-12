@@ -1,7 +1,5 @@
 # larp-Zer0-AMD — Download and Release Notes
 
-This file is the template for the release description on GitHub.
-
 ## Download
 
 ZIP: <https://github.com/Gatewayzero/larp-zer0-amd/releases/latest>
