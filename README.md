@@ -9,8 +9,10 @@
 A redistributable starter package for the **larp** translation layer, which launches an
 Xbox Series title natively on Windows. This is the **AMD branch**: FidelityFX Super
 Resolution (FSR) plus XeSS frame generation, built and measured on a Radeon RX 7900 XT.
-The package also runs on NVIDIA cards (set DLSS in the F10 menu in that case), but the
-target path is RDNA2/3/4.
+The package also runs on NVIDIA cards: put NVIDIA's DLSS models
+(`nvngx_dlss.dll`, `nvngx_dlssg.dll` from Streamline) into `bin\dlss`, and the
+F10 menu's frame generator has `dlss` rows beside `fsr` and `xess`. DLSS Frame
+Generation needs an RTX 40 series or newer. The target path stays RDNA2/3/4.
 
 The package contains **no game files**. It only ships the layer, its DLLs, a set of
 replacement shaders and a configuration. You point it at your own game folder once,

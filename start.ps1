@@ -133,7 +133,9 @@ $applied = 0
 foreach ($line in Get-Content -LiteralPath $cfg) {
     $t = $line.Trim()
     if (-not $t -or $t -match '^[#;]') { continue }
-    if ($t -notmatch '^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$') {
+    # Case-SENSITIVE on purpose (-cnotmatch): see note in the package copy -
+    # Turkish/Azerbaijani Windows break [A-Za-z] on "I" under -notmatch.
+    if ($t -cnotmatch '^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$') {
         Write-Warning "user.env: not a NAME=value line: $line"; continue
     }
     $name = $Matches[1]; $value = $Matches[2].Trim()
