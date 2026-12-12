@@ -18,6 +18,39 @@ after which `start.cmd` launches the game.
 
 ---
 
+## Installation in 4 steps
+
+The shortest route is to **double-click `setup.cmd`**: the assistant checks Windows and
+the package files, asks for the game folder, runs the preflight and, if requested,
+creates a desktop shortcut (`-Shortcut`).
+A beginner-oriented page with an error table: `SETUP.md`. The steps below
+are the same procedure done by hand.
+
+1. **Unzip.** Extract the ZIP into a folder with write access, e.g.
+   `D:\Games\larp-Zer0-AMD`. Not under `C:\Program Files` and not into a
+   OneDrive-synced folder – the layer writes to `cache\` and `data\` there.
+2. **Double-click `configure.cmd`.** It asks for the game folder (the folder that
+   contains `game_scarlett_master.exe`) and writes `game-dir.txt` next to it. Without a
+   prompt: `configure.cmd -GameDir "D:\Games\YourGame"`. `setup.cmd` performs the same
+   step with additional checks.
+3. **Double-click `start.cmd`.** The game launches. On the first launch
+   `data\7952987A\settings.ini` and the cache are created; the first launch therefore
+   takes longer (shader translation).
+4. **Press `F10` in game.** The menu shows frame rate, upscaler, frame generation and
+   the quality levels. Changes take effect immediately and are saved to
+   `data\7952987A\settings.ini`.
+
+Check beforehand, without launching the game:
+
+```
+start.cmd -Check
+```
+
+That shows the game folder, data/cache paths, all `LARP_*` variables and the command
+line the title would be started with. Exit code 0 = everything resolved.
+
+---
+
 ## Your save games — where they are and how to carry them over
 
 Save games are **not** stored in the game folder, and the package ships none. The game
@@ -85,39 +118,6 @@ The game folder remains untouched.
 - Your own, legally obtained game folder containing `game_scarlett_master.exe`
 - approx. 205 MB for the package, plus **10 GB free** for the shader/pipeline cache on the first launch
 - Current driver (AMD Adrenalin; FSR frame generation needs a driver that offers it)
-
----
-
-## Installation in 4 steps
-
-The shortest route is to **double-click `setup.cmd`**: the assistant checks Windows and
-the package files, asks for the game folder, runs the preflight and, if requested,
-creates a desktop shortcut (`-Shortcut`).
-A beginner-oriented page with an error table: `SETUP.md`. The steps below
-are the same procedure done by hand.
-
-1. **Unzip.** Extract the ZIP into a folder with write access, e.g.
-   `D:\Games\larp-Zer0-AMD`. Not under `C:\Program Files` and not into a
-   OneDrive-synced folder – the layer writes to `cache\` and `data\` there.
-2. **Double-click `configure.cmd`.** It asks for the game folder (the folder that
-   contains `game_scarlett_master.exe`) and writes `game-dir.txt` next to it. Without a
-   prompt: `configure.cmd -GameDir "D:\Games\YourGame"`. `setup.cmd` performs the same
-   step with additional checks.
-3. **Double-click `start.cmd`.** The game launches. On the first launch
-   `data\7952987A\settings.ini` and the cache are created; the first launch therefore
-   takes longer (shader translation).
-4. **Press `F10` in game.** The menu shows frame rate, upscaler, frame generation and
-   the quality levels. Changes take effect immediately and are saved to
-   `data\7952987A\settings.ini`.
-
-Check beforehand, without launching the game:
-
-```
-start.cmd -Check
-```
-
-That shows the game folder, data/cache paths, all `LARP_*` variables and the command
-line the title would be started with. Exit code 0 = everything resolved.
 
 ---
 
