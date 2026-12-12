@@ -1,25 +1,20 @@
 # larp-Zer0-AMD — Download und Release-Text
 
-Diese Datei ist die Vorlage für die Release-Beschreibung auf GitLab. Die Werte in
-spitzen Klammern werden beim Upload eingesetzt.
+Diese Datei ist die Vorlage für die Release-Beschreibung auf GitHub.
 
 ## Download
 
-ZIP: <wird nach dem Upload eingesetzt>
+ZIP: <https://github.com/Gatewayzero/larp-zer0-amd/releases/latest>
 
-SHA-256 (ZIP): steht neben der Datei in `larp-Zer0-AMD.zip.sha256` und auf der Release-Seite. Ein ZIP kann seinen eigenen Hash nicht enthalten — dort muesste er nach dem Packen hineingeschrieben werden, was den Hash wieder aendern wuerde.
+SHA-256: steht auf der Release-Seite und in `larp-Zer0-AMD.zip.sha256` neben dem
+ZIP. Ein ZIP kann seinen eigenen Hash nicht enthalten — sobald er hineingeschrieben
+wird, ändert sich der Hash wieder. Verbindlich sind daher immer diese beiden Quellen.
 
-Größe entpackt: 205 MB (183 Dateien) · Lizenz: GPL-3.0-or-later · Stand: 12.12.2026
-
-> Der Wert oben ist der Hash der zuletzt gebauten ZIP-Datei. Ein ZIP kann seinen
-> eigenen Hash nicht enthalten — sobald diese Zeile gesetzt ist, wird das ZIP
-> erneut gebaut und hat einen anderen Hash. Verbindlich sind der Wert auf der
-> Release-Seite und die Datei `larp-Zer0-AMD.zip.sha256` neben dem ZIP.
+Größe entpackt: 205 MB (184 Dateien) · Lizenz: GPL-3.0-or-later · Stand: 12.12.2026
 
 ## Quellcode
 
-Repository: <https://gitlab.com/gateway-zer0-group/larp-zer0-amd>
-Projekt-ID 90222938 · Gruppe `gateway-zer0-group` · Zweig `main`
+Repository: <https://github.com/Gatewayzero/larp-zer0-amd> · Zweig `main`
 
 Ausgangsstand des Binaries ist `larp-amd-enhanced`, Commit `eedc6c3`. Alle
 Änderungen daran sind im Repository als Commit bzw. Patch nachvollziehbar — auch

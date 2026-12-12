@@ -131,4 +131,4 @@ Press `F10` in game to change frame rate, upscaler and frame generation; run
 an AVX2 CPU, an AMD RDNA2/3/4 card (16 GB VRAM recommended; NVIDIA works but is not
 the target). In Windows graphics settings, set `bin\larp.exe` to *High performance*.
 The package contains no game files, no saves and no mods. Source code:
-<https://gitlab.com/gateway-zer0-group/larp-zer0-amd>.
+<https://github.com/Gatewayzero/larp-zer0-amd>.

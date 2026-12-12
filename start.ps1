@@ -1,4 +1,4 @@
-# larp-Zer0-AMD - start.ps1
+﻿# larp-Zer0-AMD - start.ps1
 #
 # Startet das Spiel mit diesem Paket. Konfiguration:
 #   game-dir.txt          Spieleordner (schreibt configure.cmd)
@@ -8,16 +8,16 @@
 #   config\user.env       restliche Layer-Schalter, gewinnt gegen alles oben
 #
 # Das Paket schreibt nur in seinen eigenen Ordner: data\, cache\, logs\.
-# Der Spieleordner bleibt unveraendert.
+# Der Spieleordner bleibt unverändert.
 #
 # Reihenfolge der Umgebung (wie beim Original-Starter):
 #   feste Pfade -> config\options.ini -> config\user.env (gewinnt)
 #
 # Schalter:
-#   -Check     zeigt die aufgeloesten Pfade und Variablen, startet nichts
+#   -Check     zeigt die aufgelösten Pfade und Variablen, startet nichts
 #   -Measure   schreibt ein Frame-Log nach logs\frames-<Zeit>.csv
-#   -Force     startet auch, wenn schon ein larp-Prozess laeuft
-#   -Extra     weitere Argumente, unveraendert an larp.exe (z. B. -Extra "--foo")
+#   -Force     startet auch, wenn schon ein larp-Prozess läuft
+#   -Extra     weitere Argumente, unverändert an larp.exe (z. B. -Extra "--foo")
 
 param(
     [switch]$Measure,
@@ -34,7 +34,7 @@ $larp = Join-Path $bin 'larp.exe'
 $logs = Join-Path $pkg 'logs'
 $data = Join-Path $pkg 'data'
 $cache = Join-Path $pkg 'cache'
-$titleId = '7952987A'   # Titel-ID des Spiels (kein persoenlicher Pfad), vom Layer benutzt
+$titleId = '7952987A'   # Titel-ID des Spiels (kein persönlicher Pfad), vom Layer benutzt
 
 function Stop-With([string]$message, [string]$hint = '', [int]$code = 1) {
     Write-Host ''
@@ -45,29 +45,29 @@ function Stop-With([string]$message, [string]$hint = '', [int]$code = 1) {
 }
 
 if (-not (Test-Path -LiteralPath $larp -PathType Leaf)) {
-    Stop-With "bin\larp.exe fehlt: $larp" 'Das Paket ist unvollstaendig entpackt. ZIP erneut entpacken (alle Dateien).' 1
+    Stop-With "bin\larp.exe fehlt: $larp" 'Das Paket ist unvollständig entpackt. ZIP erneut entpacken (alle Dateien).' 1
 }
 
 # --- Spieleordner (game-dir.txt, geschrieben von configure.cmd) ---
 $gameFile = Join-Path $pkg 'game-dir.txt'
 if (-not (Test-Path -LiteralPath $gameFile -PathType Leaf)) {
     Stop-With 'game-dir.txt fehlt - der Spieleordner ist noch nicht eingetragen.' `
-        "Einmal ausfuehren:`n  configure.cmd`noder`n  configure.cmd -GameDir `"D:\Pfad\zum\Spieleordner`"" 2
+        "Einmal ausführen:`n  configure.cmd`noder`n  configure.cmd -GameDir `"D:\Pfad\zum\Spieleordner`"" 2
 }
 
 $gameDir = Get-Content -LiteralPath $gameFile -TotalCount 1
 if ($gameDir) { $gameDir = $gameDir.Trim().TrimStart([char]0xFEFF) }
 if (-not $gameDir) {
-    Stop-With "game-dir.txt ist leer: $gameFile" 'configure.cmd erneut ausfuehren.' 2
+    Stop-With "game-dir.txt ist leer: $gameFile" 'configure.cmd erneut ausführen.' 2
 }
 
 $title = Join-Path $gameDir 'game_scarlett_master.exe'
 if (-not (Test-Path -LiteralPath $title -PathType Leaf)) {
-    Stop-With "Der eingetragene Spieleordner enthaelt keine game_scarlett_master.exe:`n  $gameDir" `
-        "Laufwerk nicht verbunden oder Ordner verschoben? configure.cmd erneut ausfuehren und den Pfad neu setzen." 2
+    Stop-With "Der eingetragene Spieleordner enthält keine game_scarlett_master.exe:`n  $gameDir" `
+        "Laufwerk nicht verbunden oder Ordner verschoben? configure.cmd erneut ausführen und den Pfad neu setzen." 2
 }
 
-# --- config\options.ini (gleiche Schluessel und Pruefungen wie im Original) ---
+# --- config\options.ini (gleiche Schlüssel und Prüfungen wie im Original) ---
 $opt = @{ frame_rate = '30'; stream_budget = 'default'; fsr_fg_version = 'default' }
 $iniPath = Join-Path $pkg 'config\options.ini'
 if (Test-Path -LiteralPath $iniPath) {
@@ -89,7 +89,7 @@ if ($opt['fsr_fg_version'] -notmatch '^(default|[0-9]+(\.[0-9]+){0,2})$') {
     Stop-With "options.ini: fsr_fg_version ist default oder eine Version, nicht $($opt['fsr_fg_version'])" 'config\options.ini korrigieren.' 3
 }
 
-# --- Pfade: alles relativ zu diesem Skript, nichts ausserhalb des Pakets ---
+# --- Pfade: alles relativ zu diesem Skript, nichts außerhalb des Pakets ---
 # -Check legt nichts an: Ordner und die Kopie der Vorgabe entstehen erst beim Start.
 if (-not $Check) {
     New-Item -ItemType Directory -Force $data  | Out-Null
@@ -106,10 +106,10 @@ $env:LARP_FRAME_RATE     = $opt['frame_rate']
 if ($opt['fsr_fg_version'] -ne 'default') { $env:LARP_FSR_FG_VERSION = $opt['fsr_fg_version'] }
 
 if (-not (Test-Path -LiteralPath $env:LARP_SHADER_REPLACE -PathType Container)) {
-    Write-Warning "bin\shader-replace fehlt - das Paket ist unvollstaendig; der Titel laeuft ohne Ersatzshader."
+    Write-Warning "bin\shader-replace fehlt - das Paket ist unvollständig; der Titel läuft ohne Ersatzshader."
 }
 if (-not (Test-Path -LiteralPath (Join-Path $env:LARP_XESS_PATH 'libxess_fg.dll'))) {
-    Write-Warning "bin\xess\libxess_fg.dll fehlt - Frame Generation per XeSS faellt aus; im F10-Menue auf fsr stellen."
+    Write-Warning "bin\xess\libxess_fg.dll fehlt - Frame Generation per XeSS fällt aus; im F10-Menü auf fsr stellen."
 }
 
 # --- Vorgabe-Einstellungen auslegen (nur wenn noch keine eigene Kopie existiert) ---
@@ -127,7 +127,7 @@ $settingsRead = if (Test-Path -LiteralPath $settingsCopy) { $settingsCopy } else
 # --- config\user.env (gewinnt gegen alles oben) ---
 $cfg = Join-Path $pkg 'config\user.env'
 if (-not (Test-Path -LiteralPath $cfg)) {
-    Stop-With "config\user.env fehlt: $cfg" 'Das Paket ist unvollstaendig entpackt.' 1
+    Stop-With "config\user.env fehlt: $cfg" 'Das Paket ist unvollständig entpackt.' 1
 }
 $applied = 0
 foreach ($line in Get-Content -LiteralPath $cfg) {
@@ -157,7 +157,7 @@ if ($Extra) { $argv += $Extra.Split(' ') }
 
 Write-Host 'larp-Zer0-AMD (AMD-Zweig: FSR + XeSS)'
 Write-Host ("Paket:    {0}" -f $pkg)
-Write-Host ("Binary:   {0}" -f (Split-Path -Leaf $larp))
+Write-Host ("Programm: {0}" -f (Split-Path -Leaf $larp))
 Write-Host ("Titel:    {0}" -f $title)
 Write-Host ("Daten:    {0}" -f $data)
 Write-Host ("Cache:    {0}" -f $cache)
@@ -175,7 +175,7 @@ function Get-SettingValue([string]$file, [string]$key) {
 $shownFg  = if ($env:LARP_FRAME_GENERATION) { $env:LARP_FRAME_GENERATION } else { Get-SettingValue $settingsRead 'frame_generation' }
 $shownGen = if ($env:LARP_FRAME_GENERATOR)  { $env:LARP_FRAME_GENERATOR }  else { Get-SettingValue $settingsRead 'frame_generator' }
 $shownUp  = if ($env:LARP_UPSCALER)         { $env:LARP_UPSCALER }         else { Get-SettingValue $settingsRead 'upscaler' }
-Write-Host ("Cap {0} fps | FG {1} ({2}) | Upscaler {3} | Frame-Log {4}" -f `
+Write-Host ("Limit {0} fps | FG {1} ({2}) | Upscaler {3} | Frame-Log {4}" -f `
     $env:LARP_FRAME_RATE, $shownFg, $shownGen, $shownUp, `
     $(if ($env:LARP_FRAME_LOG) { 'an' } else { 'aus' }))
 
@@ -194,7 +194,7 @@ if ($Check) {
     Write-Host ("  {0,-24} {1}" -f 'shader',       $env:LARP_SHADER_REPLACE)
 
     Write-Host ''
-    Write-Host 'Aufgeloeste LARP_*-Variablen (kein Spielstart, -Check):'
+    Write-Host 'Aufgelöste LARP_*-Variablen (kein Spielstart, -Check):'
     Get-ChildItem env:LARP_* | Sort-Object Name | ForEach-Object {
         Write-Host ("  {0,-32} {1}" -f $_.Name, $_.Value)
     }
@@ -207,7 +207,7 @@ if ($Check) {
 # --- Doppelstart verhindern: zwei Instanzen teilen Logs, Cache und Daten ---
 $running = @(Get-Process -Name 'larp' -ErrorAction SilentlyContinue)
 if ($running.Count -gt 0 -and -not $Force) {
-    Stop-With ("larp laeuft bereits (PID {0})." -f $running[0].Id) 'Nochmal starten nur mit -Force.' 4
+    Stop-With ("larp läuft bereits (PID {0})." -f $running[0].Id) 'Nochmal starten nur mit -Force.' 4
 }
 
 $p = Start-Process -FilePath $larp -ArgumentList $argv -NoNewWindow -PassThru `
@@ -219,5 +219,5 @@ if (Test-Path -LiteralPath (Join-Path $logs 'play.log.err')) {
     Get-Content -LiteralPath (Join-Path $logs 'play.log.err') | Add-Content -LiteralPath (Join-Path $logs 'play.log')
     Remove-Item -LiteralPath (Join-Path $logs 'play.log.err')
 }
-Write-Host ("exit {0}  (Log: {1})" -f $p.ExitCode, (Join-Path $logs 'play.log'))
+Write-Host ("Ende {0}  (Log: {1})" -f $p.ExitCode, (Join-Path $logs 'play.log'))
 exit $p.ExitCode

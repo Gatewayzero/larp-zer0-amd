@@ -1,17 +1,17 @@
-# larp-Zer0-AMD - setup.ps1
+﻿# larp-Zer0-AMD - setup.ps1
 #
-# Einmal-Assistent fuer Einsteiger. Prueft den Rechner, prueft das Paket, traegt
+# Einmal-Assistent für Einsteiger. Prüft den Rechner, prüft das Paket, trägt
 # den Spieleordner ein, macht den Preflight und legt auf Wunsch eine
-# Desktop-Verknuepfung an. Aendert nichts ausserhalb des Paketordners
-# (Ausnahme: die Verknuepfung auf dem Desktop, nur mit -Shortcut).
+# Desktop-Verknüpfung an. Ändert nichts außerhalb des Paketordners
+# (Ausnahme: die Verknüpfung auf dem Desktop, nur mit -Shortcut).
 #
 # Aufruf:
 #   setup.cmd                       fragt nach dem Spieleordner (Dialog)
 #   setup.cmd -GameDir "D:\Spiele"  ohne Nachfrage
-#   setup.cmd -Shortcut             zusaetzlich Verknuepfung auf den Desktop
+#   setup.cmd -Shortcut             zusätzlich Verknüpfung auf den Desktop
 #
 # Exit-Codes (wie bin\configure.ps1):
-#   0 = alles eingerichtet und geprueft
+#   0 = alles eingerichtet und geprüft
 #   1 = Voraussetzung fehlt (Windows-Version, 64 Bit, Paketdateien, Preflight)
 #   2 = kein Spieleordner angegeben / abgebrochen
 
@@ -40,14 +40,14 @@ function Fail([string]$message, [string]$hint = '', [int]$code = 1) {
     Write-Host ("FEHLER: " + $message) -ForegroundColor Red
     if ($hint) { Line $hint }
     Line
-    Write-Host 'Es wurde nichts gestartet. Nach dem Beheben setup.cmd erneut ausfuehren.'
+    Write-Host 'Es wurde nichts gestartet. Nach dem Beheben setup.cmd erneut ausführen.'
     Line
     exit $code
 }
 
 Line
 Write-Host '==============================================' -ForegroundColor Cyan
-Write-Host ' larp-Zer0-AMD - Einrichtung fuer Einsteiger' -ForegroundColor Cyan
+Write-Host ' larp-Zer0-AMD - Einrichtung für Einsteiger' -ForegroundColor Cyan
 Write-Host '==============================================' -ForegroundColor Cyan
 Info ("Paketordner: " + $pkg)
 
@@ -60,19 +60,19 @@ if ([Environment]::Is64BitOperatingSystem) { Ok 'Windows 64 Bit' } else { No 'Wi
 Ok ("Windows " + $os.Major + "." + $os.Minor + " (Build " + $build + ")")
 
 if (-not [Environment]::Is64BitOperatingSystem) {
-    Fail 'Dieses Paket braucht ein 64-Bit-Windows. Auf 32-Bit-Windows laeuft der Layer nicht.' `
-        'Windows 10/11 x64 ist die Voraussetzung; 32-Bit laesst sich nicht nachruesten.' 1
+    Fail 'Dieses Paket braucht ein 64-Bit-Windows. Auf 32-Bit-Windows läuft der Layer nicht.' `
+        'Windows 10/11 x64 ist die Voraussetzung; 32-Bit lässt sich nicht nachrüsten.' 1
 }
 if ($build -lt 10240) {
     Fail ("Windows Build " + $build + " ist zu alt.") 'Erforderlich ist Windows 10 (Build 10240) oder Windows 11.' 1
 }
 if ($build -lt 22000) {
-    Info 'Windows 10 erkannt. Der Layer laeuft darauf, ist aber auf Windows 11 gemessen.'
+    Info 'Windows 10 erkannt. Der Layer läuft darauf, ist aber auf Windows 11 gemessen.'
 } else {
     Info 'Windows 11 erkannt.'
 }
 if (-not [Environment]::Is64BitProcess) {
-    Info 'Hinweis: dieses PowerShell laeuft als 32-Bit-Prozess; die x64-DLLs werden trotzdem korrekt geladen.'
+    Info 'Hinweis: dieses PowerShell läuft als 32-Bit-Prozess; die x64-DLLs werden trotzdem korrekt geladen.'
 }
 if ($env:PROCESSOR_ARCHITECTURE -and $env:PROCESSOR_ARCHITECTURE -notmatch 'AMD64|ARM64') {
     Info ("Prozessorarchitektur: " + $env:PROCESSOR_ARCHITECTURE)
@@ -82,7 +82,7 @@ if ($env:PROCESSOR_ARCHITECTURE -and $env:PROCESSOR_ARCHITECTURE -notmatch 'AMD6
 Head '2/5  Paketdateien'
 
 $needFile = @(
-    @{ Path = 'bin\larp.exe';                        Pflicht = $true;  Was = 'der Layer (14,4 MB)' },
+    @{ Path = 'bin\larp.exe';                        Pflicht = $true;  Was = 'der Layer, 14,4 MB' },
     @{ Path = 'bin\configure.ps1';                   Pflicht = $true;  Was = 'Einrichtung des Spieleordners' },
     @{ Path = 'start.ps1';                           Pflicht = $true;  Was = 'Starter' },
     @{ Path = 'config\options.ini';                  Pflicht = $true;  Was = 'Bildrate, Stream-Budget' },
@@ -106,7 +106,7 @@ foreach ($n in $needDir) {
     $p = Join-Path $pkg $n.Path
     if (Test-Path -LiteralPath $p -PathType Container) {
         $count = @(Get-ChildItem -LiteralPath $p -File -ErrorAction SilentlyContinue).Count
-        Ok ($n.Path + '\  (' + $count + ' Dateien, ' + $n.Was + ')')
+        Ok ($n.Path + '\  (Dateien: ' + $count + ', ' + $n.Was + ')')
         if ($n.Path -eq 'bin\shader-replace' -and $count -lt 100) {
             Info 'Es sind deutlich weniger Ersatzshader als erwartet (Soll: 158).'
         }
@@ -114,7 +114,7 @@ foreach ($n in $needDir) {
 }
 
 if ($missing.Count -gt 0) {
-    Fail ("Das Paket ist unvollstaendig - es fehlen " + $missing.Count + " Bestandteile (siehe [fehlt] oben).") `
+    Fail ("Das Paket ist unvollständig - fehlende Bestandteile: " + $missing.Count + " (siehe [fehlt] oben).") `
         'Das ZIP erneut entpacken und dabei alle Ordner mitnehmen (Windows-Entpacker: "Extrahieren nach...").' 1
 }
 
@@ -156,16 +156,16 @@ if (-not $gamePath) {
     try {
         Add-Type -AssemblyName System.Windows.Forms -ErrorAction Stop
         $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
-        $dlg.Description = 'Ordner waehlen, in dem ' + $titleExe + ' liegt'
+        $dlg.Description = 'Ordner wählen, in dem ' + $titleExe + ' liegt'
         $dlg.ShowNewFolderButton = $false
         if ($env:USERPROFILE) { $dlg.SelectedPath = $env:USERPROFILE }
-        Write-Host '  Es oeffnet sich ein Ordner-Dialog. Waehle den Spieleordner,'
+        Write-Host '  Es öffnet sich ein Ordner-Dialog. Wähle den Spieleordner,'
         Write-Host '  also den Ordner mit ' -NoNewline; Write-Host $titleExe -NoNewline
         Write-Host ' auf oberster Ebene.'
         $res = $dlg.ShowDialog()
         if ($res -eq [System.Windows.Forms.DialogResult]::OK) { $picked = $dlg.SelectedPath }
     } catch {
-        Info 'Kein Ordner-Dialog verfuegbar (kein Desktop?). Es wird der Pfad abgefragt.'
+        Info 'Kein Ordner-Dialog verfügbar (kein Desktop?). Es wird der Pfad abgefragt.'
     }
 
     if (-not $picked) {
@@ -173,7 +173,7 @@ if (-not $gamePath) {
         Write-Host '  Spieleordner als Pfad eingeben (im Explorer die Adresszeile kopieren).'
         Write-Host '  Enter ohne Eingabe bricht ab.'
         $picked = Read-Host '  Spieleordner'
-        if (-not $picked) { Fail 'kein Spieleordner angegeben.' 'Nichts wurde geaendert; setup.cmd erneut starten, wenn der Pfad vorliegt.' 2 }
+        if (-not $picked) { Fail 'kein Spieleordner angegeben.' 'Nichts wurde geändert; setup.cmd erneut starten, wenn der Pfad vorliegt.' 2 }
     }
     $gamePath = $picked
 }
@@ -199,12 +199,12 @@ $checkRc = $LASTEXITCODE
 $checkOut | ForEach-Object { Info ([string]$_) }
 if ($checkRc -ne 0) {
     Fail ("Der Preflight ist mit Code " + $checkRc + " gescheitert.") `
-        'Die Zeilen oben nennen die Ursache. Haeufig: Ordner ohne game_scarlett_master.exe oder fehlende Paketdateien.' 1
+        'Die Zeilen oben nennen die Ursache. Häufig: Ordner ohne game_scarlett_master.exe oder fehlende Paketdateien.' 1
 }
 Ok 'Preflight bestanden (Exit 0)'
 
-# ---------------------------------------------------------------- 5. Verknuepfung
-Head '5/5  Desktop-Verknuepfung'
+# ---------------------------------------------------------------- 5. Verknüpfung
+Head '5/5  Desktop-Verknüpfung'
 
 if ($Shortcut) {
     try {
@@ -218,13 +218,13 @@ if ($Shortcut) {
         $sc.Description = 'larp-Zer0-AMD starten'
         $sc.Save()
         if (Test-Path -LiteralPath $lnk) { Ok ("angelegt: " + $lnk) }
-        else { No 'Verknuepfung konnte nicht angelegt werden.' }
+        else { No 'Verknüpfung konnte nicht angelegt werden.' }
     } catch {
-        No ("Verknuepfung nicht angelegt: " + $_.Exception.Message)
+        No ("Verknüpfung nicht angelegt: " + $_.Exception.Message)
         Info 'Ohne -Shortcut startet start.cmd im Paketordner genauso.'
     }
 } else {
-    Info 'Nicht angefordert. Mit setup.cmd -Shortcut wird eine Verknuepfung angelegt.'
+    Info 'Nicht angefordert. Mit setup.cmd -Shortcut wird eine Verknüpfung angelegt.'
 }
 
 # ---------------------------------------------------------------- Zusammenfassung
@@ -239,10 +239,10 @@ Write-Host '==============================================' -ForegroundColor Gre
 Write-Host ' Fertig.' -ForegroundColor Green
 Write-Host '==============================================' -ForegroundColor Green
 Line
-Write-Host 'Geprueft:'
+Write-Host 'Geprüft:'
 Write-Host '  - Windows 10/11, 64 Bit'
 Write-Host '  - Paketdateien: larp.exe, D3D12, fsr, xess, shader-replace, config'
-Write-Host '  - Spieleordner enthaelt game_scarlett_master.exe'
+Write-Host '  - Spieleordner enthält game_scarlett_master.exe'
 Write-Host '  - Preflight (start.ps1 -Check) ohne Fehler'
 Line
 Write-Host 'Spieleordner: ' -NoNewline
@@ -250,13 +250,13 @@ Write-Host $gameNow -ForegroundColor White
 Line
 Write-Host 'Starten: ' -NoNewline
 Write-Host 'start.cmd doppelklicken' -ForegroundColor Yellow -NoNewline
-Write-Host '  (oder die Verknuepfung auf dem Desktop).'
-Write-Host 'Im Spiel zeigt F10 das Bild-Menue: Bildrate, Upscaler, Frame Generation.'
+Write-Host '  (oder die Verknüpfung auf dem Desktop).'
+Write-Host 'Im Spiel zeigt F10 das Bild-Menü: Bildrate, Upscaler, Frame Generation.'
 Line
-Write-Host 'Nuetzlich:'
+Write-Host 'Nützlich:'
 Write-Host '  start.cmd -Check     zeigt alle Pfade, startet nichts'
 Write-Host '  start.cmd -Measure   schreibt logs\frames-<Zeit>.csv (eine Zeile je Frame)'
-Write-Host '  start.cmd -Force     startet auch, wenn schon eine Instanz laeuft'
+Write-Host '  start.cmd -Force     startet auch, wenn schon eine Instanz läuft'
 Line
 Write-Host 'Weiterlesen: SETUP.md (Quickstart, Fehlertabelle), README.md (Details).'
 Line

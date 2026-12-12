@@ -31,7 +31,7 @@ neu geschrieben, damit das Paket auf fremden Rechnern startbar ist. SHA-256 sieh
 
 Der vollständige, zur GPL passende Quellcode dieses Pakets ist öffentlich einsehbar unter
 
-    https://gitlab.com/gateway-zer0-group/larp-zer0-amd
+    https://github.com/Gatewayzero/larp-zer0-amd
 
 (Projekt-ID 90222938, Gruppe `gateway-zer0-group`, Zweig `main`). Dort liegt der
 Quellbaum vollständig: der Layer, seine Startskripte, die Konfiguration und die
