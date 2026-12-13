@@ -1,0 +1,14 @@
+# Runtime state and local binaries — never part of the repository.
+# The downloadable package (binaries included) is the ZIP attached to Releases.
+data/
+logs/
+cache/
+game-dir.txt
+bin/larp.exe
+bin/D3D12/
+bin/fsr/
+bin/xess/
+bin/shader-replace/
+bin/dlss/
+mods/*.dll
+mods/menyooStuff/
