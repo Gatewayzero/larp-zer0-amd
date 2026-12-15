@@ -72,7 +72,7 @@ if (-not (Test-Path -LiteralPath $title -PathType Leaf)) {
 }
 
 # --- config\options.ini (same keys and checks as the original) ---
-$opt = @{ frame_rate = '30'; stream_budget = 'default'; fsr_fg_version = 'default' }
+$opt = @{ frame_rate = '30'; stream_budget = 'default'; fsr_fg_version = 'default'; hdr = 'off'; controls = 'sas' }
 $iniPath = Join-Path $pkg 'config\options.ini'
 if (Test-Path -LiteralPath $iniPath) {
     foreach ($line in Get-Content -LiteralPath $iniPath) {
@@ -91,6 +91,12 @@ if ($opt['stream_budget'] -notmatch '^(default|[1-9][0-9]{0,6})$') {
 }
 if ($opt['fsr_fg_version'] -notmatch '^(default|[0-9]+(\.[0-9]+){0,2})$') {
     Stop-With "options.ini: fsr_fg_version is default or a version, not $($opt['fsr_fg_version'])" 'Fix config\options.ini.' 3
+}
+if ($opt['hdr'] -notin 'off', 'on') {
+    Stop-With "options.ini: hdr is off or on, not $($opt['hdr'])" 'Fix config\options.ini.' 3
+}
+if ($opt['controls'] -notin 'sas', 'mnk', 'off') {
+    Stop-With "options.ini: controls is sas, mnk or off, not $($opt['controls'])" 'Fix config\options.ini.' 3
 }
 
 # --- Paths: everything relative to this script, nothing outside the package ---
@@ -118,6 +124,31 @@ $dlssDir = Join-Path $bin 'dlss'
 $dlssG   = Join-Path $dlssDir 'nvngx_dlssg.dll'
 $env:LARP_FRAME_RATE     = $opt['frame_rate']
 if ($opt['fsr_fg_version'] -ne 'default') { $env:LARP_FSR_FG_VERSION = $opt['fsr_fg_version'] }
+# HDR10 output. The layer reads this from the environment only (`hdr_enabled()`
+# in crates/larp-gpu/src/hdr.rs); it has no settings.ini key and no F10 row.
+# It needs Windows in HDR mode for the display, else the layer logs
+# "Windows display is not in HDR mode; falling back to SDR" and stays SDR.
+if ($opt['hdr'] -eq 'on') { $env:LARP_HDR = '1' } else { Remove-Item -LiteralPath env:LARP_HDR -ErrorAction SilentlyContinue }
+# Mouse and keyboard. Two implementations ship in this binary: SAS's own
+# (`gameinput/sas.rs`: on unless SAS_KBM=0 or controls.ini says enabled=false)
+# and the layer's own (the F10 "controls" row, `mouse.rs`: LARP_CONTROLS=mnk).
+# `mouse::mnk_enabled()` returns false while SAS's is on - that is why the F10
+# row switches itself back to off. SAS_KBM=0 stands SAS's input down and hands
+# the keys and the mouse to the layer.
+switch ($opt['controls']) {
+    'mnk' {
+        $env:SAS_KBM = '0'
+        $env:LARP_CONTROLS = 'mnk'
+    }
+    'off' {
+        $env:SAS_KBM = '0'
+        $env:LARP_CONTROLS = 'pad'
+    }
+    default {
+        Remove-Item -LiteralPath env:SAS_KBM -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath env:LARP_CONTROLS -ErrorAction SilentlyContinue
+    }
+}
 
 if (-not (Test-Path -LiteralPath $env:LARP_SHADER_REPLACE -PathType Container)) {
     Write-Warning "bin\shader-replace is missing - the package is incomplete; the title runs without replacement shaders."
@@ -409,8 +440,10 @@ $shownUp  = if ($env:LARP_UPSCALER)         { $env:LARP_UPSCALER }         else 
 if ("$shownGen".Trim().ToLowerInvariant() -eq 'dlss' -and -not (Test-Path -LiteralPath $dlssG)) {
     Write-Warning "Frame Generation is set to dlss, but bin\dlss\nvngx_dlssg.dll is missing - this package ships no NVIDIA DLSS models. Put nvngx_dlss.dll (Super Resolution) and nvngx_dlssg.dll (Frame Generation) into bin\dlss, or set fsr in the F10 menu."
 }
-Write-Host ("Cap {0} fps | FG {1} ({2}) | Upscaler {3} | Frame log {4}" -f `
+Write-Host ("Cap {0} fps | FG {1} ({2}) | Upscaler {3} | HDR {4} | Controls {5} | Frame log {6}" -f `
     $env:LARP_FRAME_RATE, $shownFg, $shownGen, $shownUp, `
+    $(if ($env:LARP_HDR -eq '1') { 'on' } else { 'off' }), `
+    $(if ($env:SAS_KBM -eq '0') { if ($env:LARP_CONTROLS -eq 'pad') { 'pad only' } else { 'layer mouse+keys' } } else { 'sas' }), `
     $(if ($env:LARP_FRAME_LOG) { 'on' } else { 'off' }))
 
 if ($Check) {

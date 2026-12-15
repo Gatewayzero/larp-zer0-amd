@@ -1,7 +1,7 @@
 # larp-Zer0-AMD
 
 > **Download:** the package is the ZIP attached to
-> [**Releases → v1.1.0-rc1**](https://github.com/Gatewayzero/larp-zer0-amd/releases/latest)
+> [**Releases → v1.1.0-rc2**](https://github.com/Gatewayzero/larp-zer0-amd/releases/latest)
 > (~170 MB). Do **not** use the green *Code → Download ZIP* button: that gives you this
 > source archive — documentation and scripts only, **no binaries**. `setup.cmd` will
 > refuse to run it and tell you so.

@@ -50,9 +50,16 @@ The source of the package's scripts and configuration is kept at
 
     https://github.com/Gatewayzero/larp-zer0-amd
 
-The source tree the binary is built from is *SASKOMANDO*'s SAS CNF LARP launcher
-repository named above. Anyone redistributing this package can reconcile source and
-binary through `BUILD.txt` and the changes listed there.
+**The complete source of `bin\larp.exe`** — the tree it is built from, with the changes
+this package makes — is published at
+
+    https://github.com/Gatewayzero/larp-zer0-amd-source      (tag v1.1.0-rc2)
+
+That repository's `ZER0-CHANGES.md` lists the changed files, the exact build command
+(`LARP_RELEASE_VERSION=1.1.0-rc2`, `cargo build --release -p larp`) and the credits. Its
+base is *SASKOMANDO*'s SAS CNF LARP launcher tree named above, which is itself the fork of
+**larp** (on **VIctory** by *Marvisak*) with the shadow shader fixes of **VODKA** and
+**SousaTrashBin** and the 4.7.3 GPU path.
 
 ## Third-party components (not under the GPL)
 

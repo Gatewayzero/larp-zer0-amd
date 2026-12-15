@@ -1,11 +1,29 @@
 larp-Zer0-AMD — Build note
 ===========================
 
-Created:        15.12.2026 (Europe/Berlin)  [1.1.0-rc1]
-Package:        larp-Zer0-AMD 1.1.0-rc1 — AMD branch (FSR + XeSS), target audience RDNA2/3/4
+Created:        15.12.2026 (Europe/Berlin)  [1.1.0-rc2]
+Package:        larp-Zer0-AMD 1.1.0-rc2 — AMD branch (FSR + XeSS), target audience RDNA2/3/4
 Purpose:        tester package: the layer, its runtimes and configuration, and the two
                 scripts that start it. No game files, no saves, no logs, no mods, no
                 personal paths, no build leftovers.
+
+Changes in rc2 over rc1
+-----------------------
+1. HDR10 can be switched on from the package now: `config\options.ini`, `hdr = off|on`.
+   That sets `LARP_HDR=1`; `start.ps1` prints it in its summary line. The layer reads HDR
+   from the environment only (`crates/larp-gpu/src/hdr.rs`, `hdr_enabled()`), so a line in
+   `config\settings.ini` never did anything - the three HDR keys there now say so. Windows
+   must be in HDR mode for the display; otherwise the layer logs
+   "Windows display is not in HDR mode; falling back to SDR".
+2. Mouse and keyboard can be switched now: `config\options.ini`, `controls = sas|mnk|off`.
+   Two implementations ship in the binary - SAS' own (`gameinput/sas.rs`, default) and the
+   layer's own (`mouse.rs`, the F10 "controls" row, `LARP_CONTROLS`). `mouse::mnk_enabled()`
+   returns false while SAS' is on, which is why that F10 row switched itself back to off.
+   `mnk` sets `SAS_KBM=0` and `LARP_CONTROLS=mnk` and hands the keys and the mouse to the
+   layer; `off` is pad only (`SAS_KBM=0`, `LARP_CONTROLS=pad`); `sas` leaves both unset.
+3. Source code of this binary published: github.com/Gatewayzero/larp-zer0-amd-source
+   (the SAS tree this binary is built from, with the changes listed below, plus
+   ZER0-CHANGES.md with the build command). Built with `LARP_RELEASE_VERSION=1.1.0-rc2`.
 
 What is new over 1.0.1
 ----------------------
