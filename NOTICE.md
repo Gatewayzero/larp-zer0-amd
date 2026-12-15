@@ -13,34 +13,46 @@ available and this license is included. There is no warranty.
 
 The layer emerged from several open predecessor projects:
 
-- **VIctory** by *Marvisak* — the original layer that the HLE layer builds on
-- **Darner** — a follow-up project in the same line
-- **larp** — the fork whose source tree this binary is based on
-  (branch `larp-amd-enhanced`, commit `eedc6c3`, built locally on 2026-12-12)
-- **Other earlier builds in the same line** — consulted as a reference for behavior
-  and switches; no code was taken from them
+- **VIctory** by *Marvisak* — the original layer that the HLE surface builds on
+- **Darner** by *tyr0nsur* and contributors — DualSense HID, prompts, `nv-profile`, HDR10
+- **larp** by *gamingwithhomie* and contributors — the fork this line of work follows
+- **SousaTrashBin's larp** by *SousaTrashBin* — two shadow shader fixes and the XeSS
+  frame-generation swap-chain path (`b81efec6`)
+- **VODKA** by *skuza-oss* and contributors — the shadow shader fixes
+- **SAS CNF LARP LAUNCHER** by *SASKOMANDO* — the 4.7.3-based source tree this binary is
+  built from (branch `sas`, on larp-amd 4.7.3), including its GPU path (deferred command
+  lists, join wake, residency priorities, fed-heap upload, narrowed heap search, 16 MB
+  texture blocks), the in-game phone web apps and the frame-generation wiring
 
-This package is a **redistribution** of the build, not an original development of the
-layer. Nothing in the binary's code was changed; the only modifications are 238 bytes
-in embedded path strings (user name, installation folder), which are never emitted at
-runtime. The launch scripts and configuration were rewritten generically so that the
-package can start on other machines. For SHA-256 see `BUILD.txt` and `SHA256SUMS.txt`.
+This package is a **build** of that tree with a small, documented set of changes, not an
+original development of the layer. The changes are:
+
+1. `crates/larp-gpu/src/overlay.rs`, `overlay/panels.rs`, `overlay/font.rs` — the corner
+   performance panel's violet design (palette, bars, separators, thin font cells), the
+   `LARP-ZER0` banner with the F9 key, the corner's scale, and its placement a quarter of
+   the output's height below the corner
+2. `crates/larp-hle/src/phone/hooks.rs` — the TikTok tile removed from the phone's home
+   screen list (YouTube, DuckDuckGo and this package's own tile stay)
+3. `crates/larp-hle/src/phone/sas-icon.rgba` — this package's phone tile picture
+   (256x256 RGBA8, LightCraft "GateZer0")
+
+Nothing else was touched; everything else in the binary is the upstream tree as it was.
+`BUILD.txt` lists the changes file by file, together with the measurements.
+
+In the binary's debug information the build machine's user name and build folder were
+replaced by equally long placeholders (`user0`, `pkgs000\setup00`): 167 path strings, no
+offset moved, no code changed. The launch scripts and the configuration were rewritten
+generically so the package starts on any machine.
 
 ## Source code
 
-The complete source code of this package, as required by the GPL, is publicly available at
+The source of the package's scripts and configuration is kept at
 
     https://github.com/Gatewayzero/larp-zer0-amd
 
-(project ID 90222938, group `gateway-zer0-group`, branch `main`). The full source tree
-is kept there: the layer, its launch scripts, the configuration and the generation of
-the replacement shaders.
-
-The binary is based on the `larp-amd-enhanced` branch, commit `eedc6c3`. All changes
-relative to that baseline — including the 238 replaced bytes in the embedded path
-strings and the generically rewritten launch scripts — are traceable in the repository
-as a commit or patch. Anyone who wants to redistribute the package can reconcile
-source and binary with them (`git log`, `git diff eedc6c3..main`).
+The source tree the binary is built from is *SASKOMANDO*'s SAS CNF LARP launcher
+repository named above. Anyone redistributing this package can reconcile source and
+binary through `BUILD.txt` and the changes listed there.
 
 ## Third-party components (not under the GPL)
 
@@ -50,11 +62,12 @@ These files are included unmodified and are subject to their manufacturers' lice
 |---|---|---|
 | `bin\fsr\amd_fidelityfx_*.dll` | Advanced Micro Devices | AMD FidelityFX SDK (MIT license); redistribution of the unmodified DLLs is permitted |
 | `bin\xess\libxess.dll`, `libxess_fg.dll`, `libxell.dll` | Intel | Intel XeSS SDK; use and redistribution subject to the terms of the Intel license |
+| `bin\dlss\nvngx_dlss.dll`, `nvngx_dlssg.dll` | NVIDIA | DLSS models from Streamline 2.14.16, signed and unmodified; NVIDIA's license text ships beside them |
 | `bin\D3D12\D3D12Core.dll` | Microsoft | DirectX 12 Agility SDK (MIT license) |
-| `bin\shader-replace\*` | generated from the larp project | output of the shader translation; subject to the project's GPL |
+| `bin\shader-replace\*` | generated from the layer's sources | output of the shader translation; subject to the project's GPL |
 
-To run the package without XeSS Frame Generation, you can delete `bin\xess\`; in the
-F10 menu, select `frame_generator = fsr` instead.
+To run the package without XeSS Frame Generation, delete `bin\xess\` and set
+`frame_generator = fsr` in the F10 menu.
 
 ## No affiliation with the game's manufacturer
 
@@ -65,5 +78,4 @@ Trademarks and product names belong to their respective owners.
 
 ## Mods
 
-Mods are **not** included. The link in `mods\README.md` points to the original project;
-downloads and use there are governed by its terms.
+Mods are **not** included and there is no folder for them in this package.

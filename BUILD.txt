@@ -1,210 +1,117 @@
 larp-Zer0-AMD — Build note
 ===========================
 
-Created:        13.12.2026, 12:49 (Europe/Berlin)  [1.0.1]
-Package:        larp-Zer0-AMD 1.0.1 — AMD branch (FSR + XeSS), target audience RDNA2/3/4
-Purpose:        distributable starter package without game files, saves, logs and
-                without personal paths; the game folder is set via configure.cmd
+Created:        15.12.2026 (Europe/Berlin)  [1.1.0-rc1]
+Package:        larp-Zer0-AMD 1.1.0-rc1 — AMD branch (FSR + XeSS), target audience RDNA2/3/4
+Purpose:        tester package: the layer, its runtimes and configuration, and the two
+                scripts that start it. No game files, no saves, no logs, no mods, no
+                personal paths, no build leftovers.
 
-Origin:         Taken over from a local development build (12.12.2026):
-                binaries, FSR/XeSS/D3D12 runtime and replacement shaders, plus
-                start scripts and configuration rewritten generically.
+What is new over 1.0.1
+----------------------
+1. Layer binary is built from the 4.7.3 lineage (see "Binary" below). It brings the whole
+   GPU path that 1.0.1's binary did not have at all (none of these switches existed there):
+
+     LARP_DEFER_LISTS      command lists are written down and translated by 8 threads of
+                           the layer's own, off the title's render thread
+     LARP_JOIN_WAKE        the title's main thread waiting in a task-graph join has the
+                           sleeping workers woken (the layer's docs: most 20..40 ms frame
+                           time jumps are exactly these joins)
+     LARP_RESIDENCY_PRIORITY, LARP_ASYNC_RESIDENT, LARP_FED_GPU_UPLOAD,
+     LARP_TEXHEAP_FAST_SEARCH   the card's memory kept ahead of the rest, new read-only
+                           textures made resident asynchronously, the fed graphics heap
+                           written by the CPU, the texture heap search narrowed
+
+   Measured on the reference machine (RX 7900 XT, Series X, FSR Performance, 4K output,
+   1920x1088 drawn), same scene, normalised on draws per frame:
+
+     draws/frame      1.0.1 binary            1.1.0-rc1 binary
+     10.346           39.8 ms  (25.1 fps)      29.9 ms  (33.4 fps)
+     12.023 / 12.301  38.3 ms  (26.1 fps)      30.4 ms  (32.9 fps)
+
+   draw counts are from the two play logs; the old build spent 4.6..5.3 ms of CPU per
+   frame, the new one 5.0..7.6 ms — it is faster although it does more CPU work.
+
+2. config\options.ini: frame_rate = 240 instead of 30. The layer then paces at 4.167 ms
+   instead of the title's 16.667, so a 28 ms frame stays 28 ms. 30 was the Xbox build's
+   value and capped every scene the card can draw faster. start.ps1 accepts
+   30, 40, 60, 120 and 240.
+
+3. config\user.env: LARP_DEFER_LISTS=1 and LARP_JOIN_WAKE=1 are set explicitly; everything
+   else of the new GPU path is on by itself in this binary.
+
+4. Performance overlay: the corner panel is drawn in the layer's violet design (near-black
+   violet ground, lilac values, amber for what is fixed from outside, bars in the violet
+   family, red for a hitch), with the thin font cells, a hairline above each group, a
+   banner reading LARP-ZER0 with the F9 key at its right, and it sits a quarter of the
+   output's height below its corner so the title's health bar stays visible. The F10
+   settings menu keeps its own blue palette.
+
+5. In-game phone: YouTube and DuckDuckGo as extra tiles on the phone's home screen
+   (needs Microsoft Edge WebView2, part of Windows), plus the layer's own tile which
+   carries this package's picture (LightCraft "GateZer0"). TikTok was taken out.
+
+6. Nothing from a development machine ships: no game-dir.txt, no data\, cache\ or logs\,
+   no Menyoo and no other mods, no backups, no measurement series.
 
 Binary
 ------
 File:           bin\larp.exe
-Size:           14435328 bytes
-SHA-256:        3175332a442d5b59b0e85cfbe4bca2dfb8b44fe9e312998d747ed0808c5492f5
-Origin:         larp-Layer, GPL-3.0-or-later
-Unchanged:      function and code yes; 238 bytes in embedded path strings
-                replaced (see "Path cleanup" below). No code changed,
-                no offset shifted.
+Size:           27.495.424 bytes
+SHA-256:        see SHA256SUMS.txt (each build differs by the linker's timestamp)
+Version:        reports 1.1.0-rc1 (F9 panel's last row, `larp.exe config`, log header)
+Build tag:      VODKA-BUILD-ID:1.1.0-rc1;
+Origin:         larp-amd 4.7.3 lineage, GPL-3.0-or-later. Built from the sources of
+                SASKOMANDO's SAS CNF LARP launcher (branch sas, on larp-amd 4.7.3), which
+                carries the 4.7 shader replacements, VODKA's shadow shader fixes and two
+                shadow shader fixes of SousaTrashBin's larp.
+Built with:     rustc 1.98.1 (x86_64-pc-windows-msvc), Visual Studio 2022,
+                cargo build --release -p larp
+                LARP_RELEASE_VERSION=1.1.0-rc1, VODKA_BUILD_ID=1.1.0-rc1
+Changes to that source tree for this package (three files and two assets):
+  - crates\larp-gpu\src\overlay.rs      the corner panel's violet design, the thin font
+                                        set's glyph height, the banner function and its
+                                        application to the corner panel, the corner's
+                                        scale (1.25 instead of 0.75)
+  - crates\larp-gpu\src\overlay\panels.rs   the corner panel's drop below the corner
+  - crates\larp-hle\src\phone\hooks.rs  the TikTok tile taken out of the home screen list
+  - crates\larp-hle\src\phone\sas-icon.rgba   this package's picture, 256x256 RGBA8
+  - crates\larp-gpu\src\overlay\font.rs   the thin cell set (thin(), HEIGHT = 9)
 
 Other runtime components
 ------------------------
 bin\D3D12\D3D12Core.dll     Microsoft Agility SDK
 bin\fsr\                    AMD FidelityFX (Upscaler 4.1.2, FrameGen 4.0.2, Loader 2.3.0)
+bin\dlss\                   NVIDIA DLSS models from Streamline 2.14.16 (unmodified,
+                            signed; licence and readme beside them)
 bin\xess\                   Intel XeSS (libxess, libxess_fg, libxell)
-bin\shader-replace\         158 replacement shaders (belong to bin\larp.exe)
+bin\shader-replace\         156 replacement shaders, belong to bin\larp.exe
+bin\msvcp140.dll, bin\vcruntime140.dll, bin\vcruntime140_1.dll
+                            the three Visual C++ runtime DLLs bin\larp.exe imports
 
-Not included:   game files, saves, logs/measurement series, Menyoo and other mods,
-                further binary variants from the development branch.
+RDNA 2 (RX 6000)
+----------------
+These are in this binary and need no switch:
+  - heap_first_lane: on for every AMD host on Windows (it was RX 6000 only). The fault it
+    fixes came on RDNA 3 too, so it is not limited to RX 6000.
+  - heap indices in compute shaders keep their lane's own value (the RX 6650 XT crash of
+    the first cutscene and the damage effects), with the two programs marked non-uniform
+    for RDNA 2.
+  - no_live_quads: five pixel programs on AMD by default.
+  - start.ps1 plans small cards against their own budget: --card-budget and
+    --console series-s below 16 GB, --stream-budget and LARP_TEXTURE_DETAIL two levels
+    down below 9 GB.
 
-Note on strings in the binary
------------------------------
-bin\larp.exe contains build artifacts from Rust panic tables, among them
-Cargo registry paths in the form C:\Users\<name>\.cargo\registry\... .
-These strings are never printed at runtime and never written to logs;
-they are pure path references from the compilation process (file and line reference
-for panic messages). The user name in them is replaced by the equally long
-placeholder "user0", the previously used install folder by
-an equally long placeholder. All text files of the package are free of
-personal paths; this is proven by grep (see below).
+Personal paths in the files
+---------------------------
+0 matches in every text file of the package (*.md, *.ini, *.env, *.ps1, *.cmd, *.txt).
+Checked for the builder's user name, the machine name, C:\Users\<user>, the game folder's
+name and the names of internal build variants.
 
-Personal paths in text files
-----------------------------
-0 matches. All text files of the package were checked (*.md, *.ini, *.env,
-*.ps1, *.cmd, *.txt): the user name of the build machine, its machine name,
-the path C:\Users\<user>, the folder name of the old install folder and
-the names of the internal build variants. Only binary files are excepted,
-whose bytes must stay unchanged apart from the path strings.
+The binary's debug information names the machine it was built on, as every release of this
+layer does: the user name in those paths was replaced by an equally long placeholder
+("user0"), so no offset moved and no code changed. Checked afterwards with
+`larp.exe config` (exit 0).
 
 Checksums:      SHA256SUMS.txt (all files except this list itself)
                 Verify with: sha256sum -c SHA256SUMS.txt
-
-Path cleanup (12.12. 07:44): The panic paths in the binary contained the user name of the
-creator (238 occurrences in .rdata) and the name of the install folder.
-Replaced by equally long placeholders ("user0" / replacement name of equal length),
-without offset shift; afterwards checked with 'larp.exe config' (exit 0).
-bin/larp.exe SHA-256 after cleanup: ec7e960d8617413e5187dc1e6f36935ee48e6f0471c413f9564866f1aefeab8d
-
-Changes in 1.0.1 (13.12.2026)
------------------------------
-1. config\settings.ini ships two tighter defaults against the card's memory:
-   hair_gpu_memory_budget = high (was ultra) and texture_detail = 1 level down
-   (was default). Both take effect immediately and remain the player's choice
-   in the F10 menu; LARP_TEXTURE_DETAIL still wins over the file.
-   Reason, measured on a 20 GB card (RX 7900 XT, 4K, FSR quality, frame
-   generation 2x): 30.0 fps held for 86 minutes, then 10.6-13.4 fps at
-   93-104 ms a frame, steady to the end of the run. The log shows no frame
-   dropped, no pipeline waited for, the title's copied memory flat at 1145 MB
-   the whole run, and the process's resident memory stepping 9406 -> 10919 MB
-   in the same second the frames fell: the world streamed in and filled the
-   card. Windows gives the process a budget of 19653 MB of the 20421 MB DXGI
-   reports (768 MB reserved by WDDM); the layer aims at that budget less a
-   sixteenth (18425 MB, the middle figure of the F9 panel's VRAM row, which
-   reads used / target / budget). One streamed level down takes about three
-   quarters off the nearest textures' memory on the card, and the hair
-   budget was the one option set above the title's own default.
-2. Note on the layer's governor: LARP_DYNAMIC_VRAM is off by itself above
-   10 GB of dedicated video memory, and the F9 limiter row can only say
-   "VRAM!" once the budget is already passed (its third condition requires
-   governor stage 3). Turning it on stays a line in config\user.env.
-
-Changes in 1.0.1-rc1 (12.12.2026)
----------------------------------
-1. Frame generator: switching it in the F10 menu no longer tears frame
-   generation down. The generator decides whose swap chain presents and that
-   chain is made once per launch, so the row now says "next start" and the
-   choice counts at the next start. Intel XeSS verified at 30 presents and 60
-   pictures shown a second with 0 without inputs.
-2. Small cards: the layer turns its dynamic VRAM governor on by itself below
-   10 GB of dedicated video memory, and start.ps1 sets LARP_DYNAMIC_VRAM=1 and
-   LARP_KEPT_MIPS_MB=1024 for such a card unless config\user.env says
-   otherwise. Resolution, upscaler and frame generation stay the player's own
-   choice.
-3. Performance panel (F9): redrawn in the layer's violet design - the font's
-   thin cells instead of the smoothed ones, banner with the key that hides it,
-   the frame-time graph across the panel's full width, pools in one violet
-   family, a hairline above each group, and red for a frame over half again as
-   long as the median and for the memory no pool names.
-
-4. config\user.env: the switches are read whatever the file's encoding is
-   (UTF-16 with a mark, UTF-8 with or without one, CR-only line ends) and
-   invisible marks a copied line can carry (zero-width, no-break) are dropped
-   before it is read. Before, such a file lost every line with a warning and
-   the layer ran on its defaults.
-
-5. Cards below 16 GB now run the title as a Series S: start.ps1 passes
-   --console series-s, the model for that size of memory (3977 MB streamed
-   textures and 1920x1080 drawn instead of Series X's 6236 MB and 3840x2160).
-   The report that found this showed the Series X model on an 8 GB card using
-   8321 MB against a 6441 MB budget, ended by the driver with a removed device
-   (0x887A0006); the layer's own copies sit beside those 6236 MB, so 10, 12
-   and 16 GB cards carry the same risk and 16 GB is where Series X fits again.
-   -Extra "--console series-x" overrides it.
-
-6. config\user.env is now read whatever its encoding is, including UTF-16
-   written without its mark: a file of that kind reads as letters with zeros
-   between them and every line was "not a NAME=value line" (seen in a report,
-   where the file then set nothing at all). A UTF-16 file without the mark is
-   told by where its zeros stand; the warning now names what a line should
-   look like.
-
-7. 8 GB cards (below 9 GB) get a second step beyond the console profile: -stream-budget
-   3072 in place of Series S's 3977 MB, LARP_TEXTURE_DETAIL=1 (streamed textures one mip
-   coarser - about three quarters off the nearest ones, no resolution lost), and the layer's
-   own cap of 512 MB kept mips instead of raising it to 1024. Two reports (RX 6600, RTX 4060,
-   both 8 GB) went over the card's budget with the console profile alone.
-   Note: the VRAM limit used to be 10 GB at the call site while the function default said
-   otherwise; both now read 16 GB from one value.
-
-8. configure.cmd no longer depends on PowerShell. A report showed Windows saying "the
-   argument '...\bin\configure.ps1' to the -File parameter does not exist" although the
-   file was in the archive - the usual cause is an antivirus program that removes .ps1
-   files from downloaded archives. When bin\configure.ps1 is missing, configure.cmd now
-   asks for the game folder itself and writes game-dir.txt (tested: valid path rc=0,
-   wrong folder rc=1 with a hint one level deeper, quotes stripped, nothing written on
-   failure). start.cmd names the missing start.ps1 in plain words and points at the
-   protection history instead of showing the PowerShell message.
-
-9. NVIDIA Reflex is off by default (crates/larp-game/src/settings.rs, Target::Reflex
-   layer_default: "on" -> "off"). The F10 menu still offers off / on / boost and applies
-   immediately, and LARP_REFLEX still wins over both. Guarded by a test
-   (reflex_is_off_by_default_and_still_selectable in crates/larp-hle/src/settings.rs):
-   default "off", parse off/on/boost -> 0/1/2.
-
-10. DLSS frame generation is wired up: start.ps1 now sets LARP_DLSS_PATH to bin\dlss
-   (the models nvngx_dlss.dll and nvngx_dlssg.dll were already shipped there but nothing
-   pointed at them), and load_core() looks for NGX's core _nvngx.dll in that folder first,
-   then in the driver's folders (registry NGXCore\FullPath - on this machine that folder
-   holds _nvngx.dll, nvngx.dll and nvngx_dlssg.dll), then by bare name. F10 "Frame
-   generator" offers fsr / xess / dlss and takes the choice at the next start.
-   Not testable here: this machine has no NVIDIA card, so DLSS itself stays unproven.
-
-11. bin\configure.ps1 is gone. Setup needs no PowerShell at all now: configure.cmd does
-   the whole job in batch (interactive, -GameDir "path", quotes stripped, a folder one
-   level deeper named, nothing written on a bad path) and bin\setup.ps1 writes game-dir.txt
-   itself instead of calling the removed script. Only start.ps1 remains a PowerShell file,
-   because the launcher is one. Reason: reports kept coming from machines where an
-   antivirus program had removed a .ps1 from the archive, and a setup that depends only on
-   .cmd cannot hit that.
-
-12. The launcher is back where rc7 had it: start.ps1 beside start.cmd, unchanged in use.
-   Beside it ships start.ps1.b64 (the same bytes as base64 text, 31 128 B); when start.ps1 is
-   missing - an antivirus program took it out of the archive - start.cmd decodes the .b64 with
-   certutil into %LOCALAPPDATA%\larp\start.ps1 and runs that, passing -Package so the package
-   folder is still found. The launcher grew a -Package parameter for exactly that.
-   bin\setup.ps1 is gone; setup.cmd does its four steps in batch now (files, Windows, game
-   folder, preflight) and writes the desktop shortcut with an inline PowerShell one-liner.
-   Verified: start.cmd -Check with start.ps1 (rc=0), with only start.ps1.b64 (rc=0, identical
-   paths), setup.cmd -GameDir (rc=0, all four steps), configure.cmd in four variants.
-
-13. Small cards (below 9 GB) plan against the card's own budget now: --card-budget = 5 GB in
-   all on RDNA2 (5120), 6 GB elsewhere on that class (6144), else dedicated VRAM minus
-   1000 MB (6 GB without RDNA2 -> 5144), stream budget 2560 instead of 3072, and
-   LARP_TEXTURE_DETAIL=2 instead of 1. Reason: a reported RX 6600 sat at 7+ GB used of 8 GB,
-   with 2.2 GB of it "named by no pool" (the title's own memory and the driver's - cardmem.rs
-   accounts used minus the layer's pools as the Required class), so the layer has to plan lower
-   instead. RDNA2 (RX 6000) additionally gets LARP_NO_LIVE_QUADS=all in the launcher: the
-   driver hangs on the live-quad form, and a line in config\user.env is lost on every update.
-   Cards of 10-16 GB and 16 GB+ are unchanged.
-
-bin\larp.exe SHA-256 after cleanup: 3175332a442d5b59b0e85cfbe4bca2dfb8b44fe9e312998d747ed0808c5492f5
-
-10. DLSS models are in the package: bin\dlss\nvngx_dlss.dll (58 956 912 B) and
-    bin\dlss\nvngx_dlssg.dll (7 506 544 B), NVIDIA's files from Streamline
-    2.14.16, signed, unmodified; nvngx_dlss.license.txt (NVIDIA's licence) and
-    README-nvngx.txt beside them. The layer's DLSS path was complete before -
-    what was missing was the model folder: start.ps1 never set LARP_DLSS_PATH,
-    although the layer's own launcher does (apps/larp-launcher, "the launchers
-    set bin\dlss"). A report on an RTX 4060 showed frame_generator=dlss with
-    "DLSS not available (FeatureInitResult 0xBAD00004, model folder
-    none: LARP_DLSS_PATH unset)" and frame generation then off for the whole run.
-    start.ps1 now sets LARP_DLSS_PATH=bin\dlss when nvngx_dlss.dll is there (an
-    explicit value in config\user.env or the calling shell still wins), warns in
-    plain words when the frame generator is dlss and nvngx_dlssg.dll is missing,
-    and -Check lists the folder. Verified: with the models in place -Check shows
-    LARP_DLSS_PATH=<package>\bin\dlss and no warning; with frame generator dlss
-    and the models removed it warns and leaves every other switch alone.
-
-11. config\user.env: the NAME=value line is now matched case-SENSITIVELY
-    (-cnotmatch). PowerShell's -notmatch folds case with the current culture, and
-    on a Turkish or Azerbaijani Windows the capital "I" no longer matches
-    [A-Za-z] - a report from a tr-TR machine had 7 of 8 switches warned away and
-    never applied (LARP_DISPLAY_MODE, LARP_PIPELINE_HOLD,
-    LARP_PIPELINE_BACKGROUND_THREADS, LARP_DSTORAGE_STAGING_MB, LARP_AUDIO_LOCK,
-    LARP_EVEN_PACING, LARP_PIPELINE_WAIT_MS; only LARP_DSTORAGE_WORKERS, the one
-    without an "I", came through). Same bytes, same script: reproduced under
-    tr-TR and az-AZ, unchanged under de-DE and en-US; after the change -Check
-    says "Switches: 8" under all four.
