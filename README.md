@@ -1,7 +1,7 @@
 # larp-Zer0-AMD
 
 > **Download:** the package is the ZIP attached to
-> [**Releases → v1.1.0-rc2**](https://github.com/Gatewayzero/larp-zer0-amd/releases/latest)
+> [**Releases → v1.1.0-rc3**](https://github.com/Gatewayzero/larp-zer0-amd/releases/latest)
 > (~170 MB). Do **not** use the green *Code → Download ZIP* button: that gives you this
 > source archive — documentation and scripts only, **no binaries**. `setup.cmd` will
 > refuse to run it and tell you so.
@@ -281,7 +281,7 @@ larp-Zer0-AMD\
   data\  cache\  logs\     created on the first launch
   SETUP.md                 quickstart for beginners, error table
   DOWNLOAD.md              download links and release text
-  OPTIMIERUNGEN.md         measurements and open levers
+  MEASUREMENTS.md          measurements and open levers
   NOTICE.md                license, provenance, third-party components
   SHA256SUMS.txt           checksums of all files
   BUILD.txt                build date, binary hash, provenance

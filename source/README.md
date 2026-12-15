@@ -6,6 +6,7 @@ folder.
 
 | Folder | Release | State |
 |---|---|---|
+| `1.1.0-rc3/` | [v1.1.0-rc3](https://github.com/Gatewayzero/larp-zer0-amd/releases/tag/v1.1.0-rc3) | complete source, `LARP_RELEASE_VERSION=1.1.0-rc3` (adds the raw mouse reader on its own thread, `ZER0-CHANGES.md` items 6–8) |
 | `1.1.0-rc2/` | [v1.1.0-rc2](https://github.com/Gatewayzero/larp-zer0-amd/releases/tag/v1.1.0-rc2) | complete source, `LARP_RELEASE_VERSION=1.1.0-rc2` |
 
 Each folder is a self-contained Rust workspace:

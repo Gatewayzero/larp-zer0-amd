@@ -4,7 +4,7 @@
 > not the *Code → Download ZIP* archive — that one has no binaries and cannot run.
 
 This page is for beginners: no prior knowledge, no command-line knowledge required.
-If you want more: `README.md` (details), `OPTIMIERUNGEN.md` (measurements),
+If you want more: `README.md` (details), `MEASUREMENTS.md` (measurements),
 `NOTICE.md` (license and provenance).
 
 **What you need:** Windows 10 or 11 (64-bit), your own legally obtained copy of the

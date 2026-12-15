@@ -1,11 +1,36 @@
 larp-Zer0-AMD — Build note
 ===========================
 
-Created:        15.12.2026 (Europe/Berlin)  [1.1.0-rc2]
-Package:        larp-Zer0-AMD 1.1.0-rc2 — AMD branch (FSR + XeSS), target audience RDNA2/3/4
+Created:        15.12.2026 (Europe/Berlin)  [1.1.0-rc3]
+Package:        larp-Zer0-AMD 1.1.0-rc3 — AMD branch (FSR + XeSS), target audience RDNA2/3/4
 Purpose:        tester package: the layer, its runtimes and configuration, and the two
                 scripts that start it. No game files, no saves, no logs, no mods, no
                 personal paths, no build leftovers.
+
+Changes in rc3 over rc2
+-----------------------
+1. The mouse camera no longer stutters, and F10 -> Controls -> "Mouse & keyboard: on"
+   stays on. Two causes, both measured before anything was changed:
+   a) The row could not stay on: mouse::mnk_enabled() returns false while the SAS-derived
+      input is on, and that one is on by default; the row wrote the same controls.ini key
+      (`enabled`) that turns the other implementation on. config\options.ini
+      `controls = mnk` sets SAS_KBM=0 and hands keys and mouse to the layer.
+   b) The camera stuttered although the frames were steady (median 24.4-28.7 ms per frame,
+      jitter median 0.5-1.2 ms). The layer's own mouse took its raw reports from the
+      title's window (mouse.rs, hwndTarget = hwnd, dwFlags: 0), and the title pumps its
+      window messages once per frame. A trace build (not shipped) measured in the city:
+        raw reports in the last 20 % of a frame interval ... 93 % (median position 0.91)
+        reports per active millisecond ................. median 11, max 17 (1000 Hz mouse: 1)
+        frames without a single report ................. 36.7 %
+        hand-outs to the camera with dx = 0 ............ 36.7 %
+        motion lost or counted twice .................. 0 (dropped 0, latch 0)
+      Fix in the source (ZER0-CHANGES.md, items 6-8): the reader that already existed for
+      SAS' input (mouse_raw: own thread, own message window, RIDEV_INPUTSINK) now runs for
+      the layer's mouse too and feeds the camera and the right stick through the new
+      mouse::note_raw_motion(); the title's window registration stands down while it is
+      asked, because RegisterRawInputDevices replaces the previous registration for the
+      same device. The reports now arrive spread over the frame.
+2. Built with LARP_RELEASE_VERSION=1.1.0-rc3. Everything else as in rc2.
 
 Changes in rc2 over rc1
 -----------------------
@@ -75,18 +100,19 @@ What is new over 1.0.1
 Binary
 ------
 File:           bin\larp.exe
-Size:           27.495.424 bytes
+Size:           27.499.008 bytes (1.1.0-rc3)
 SHA-256:        see SHA256SUMS.txt (each build differs by the linker's timestamp)
-Version:        reports 1.1.0-rc1 (F9 panel's last row, `larp.exe config`, log header)
-Build tag:      VODKA-BUILD-ID:1.1.0-rc1;
+Version:        reports 1.1.0-rc3 (F9 panel's last row, `larp.exe config`, log header)
+Build tag:      VODKA-BUILD-ID:1.1.0-rc3;
 Origin:         larp-amd 4.7.3 lineage, GPL-3.0-or-later. Built from the sources of
                 SASKOMANDO's SAS CNF LARP launcher (branch sas, on larp-amd 4.7.3), which
                 carries the 4.7 shader replacements, VODKA's shadow shader fixes and two
                 shadow shader fixes of SousaTrashBin's larp.
 Built with:     rustc 1.98.1 (x86_64-pc-windows-msvc), Visual Studio 2022,
                 cargo build --release -p larp
-                LARP_RELEASE_VERSION=1.1.0-rc1, VODKA_BUILD_ID=1.1.0-rc1
-Changes to that source tree for this package (three files and two assets):
+                LARP_RELEASE_VERSION=1.1.0-rc3, VODKA_BUILD_ID=1.1.0-rc3
+Changes to that source tree for this package (eight files and two assets, item by item in
+ZER0-CHANGES.md):
   - crates\larp-gpu\src\overlay.rs      the corner panel's violet design, the thin font
                                         set's glyph height, the banner function and its
                                         application to the corner panel, the corner's
@@ -95,6 +121,13 @@ Changes to that source tree for this package (three files and two assets):
   - crates\larp-hle\src\phone\hooks.rs  the TikTok tile taken out of the home screen list
   - crates\larp-hle\src\phone\sas-icon.rgba   this package's picture, 256x256 RGBA8
   - crates\larp-gpu\src\overlay\font.rs   the thin cell set (thin(), HEIGHT = 9)
+  - crates\larp-hle\src\modules\gameinput\mouse.rs      note_raw_motion(); the raw-input
+                                        registration stands down while the reader on its own
+                                        thread runs
+  - crates\larp-hle\src\modules\gameinput\mouse_raw.rs  feeds note_raw_motion(), asked() is
+                                        pub(crate)
+  - crates\larp-hle\src\modules\gameinput\sas.rs        starts that reader for the layer's own
+                                        mouse and keyboard as well
 
 Other runtime components
 ------------------------
